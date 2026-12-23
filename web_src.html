@@ -307,21 +307,29 @@ button:focus-visible{ outline:3px solid var(--mint-deep); outline-offset:2px; }
 }
 .btn-reset .ic{ width:15px; height:15px; }
 .btn-reset:active{ transform:scale(.97); }
-.home-book{ margin-top:16px; }
-.btn-book{
+/* 홈 하단 2단 링크: 윗줄은 전체 폭 배너 1개, 아랫줄은 영상 보기(+크몽 승인 후 교재 구매) */
+.home-links{ margin-top:16px; display:flex; flex-direction:column; gap:9px; max-width:420px; margin-left:auto; margin-right:auto; }
+.btn-link{
   display:flex; align-items:center; justify-content:center; gap:8px;
-  width:100%; max-width:420px; min-height:52px; margin:0 auto; padding:0 16px;
+  width:100%; min-width:0; min-height:52px; padding:0 14px;
   border-radius:16px; border:1.5px solid var(--mint);
   background:var(--mint-soft); color:var(--ink);
   font-weight:800; font-size:15.5px; letter-spacing:-.01em; text-align:center;
   text-decoration:none; word-break:keep-all;
   transition:transform .12s ease;
 }
-.btn-book:active{ transform:scale(.97); }
-.btn-book:focus-visible{ outline:3px solid var(--mint-deep); outline-offset:2px; }
-.home-book-sub{
+.btn-link:active{ transform:scale(.97); }
+.btn-link:focus-visible{ outline:3px solid var(--mint-deep); outline-offset:2px; }
+.btn-link[hidden]{ display:none !important; }
+.btn-link-blog{ background:var(--mint-btn-bg); border-color:var(--mint-btn-bg); color:var(--mint-btn-ink); }
+.home-links-row{ display:flex; gap:9px; }
+.home-links-row .btn-link{ flex:1 1 0; padding:0 10px; font-size:14.5px; gap:6px; }
+.home-links-sub{
   text-align:center; font-size:11.5px; font-weight:600; color:var(--sub);
   margin-top:7px; letter-spacing:.01em;
+}
+@media (max-width: 360px){
+  .home-links-row .btn-link{ font-size:13.5px; padding:0 8px; gap:5px; }
 }
 
 /* ---------- Day 화면 ---------- */
@@ -761,7 +769,12 @@ button:focus-visible{ outline:3px solid var(--mint-deep); outline-offset:2px; }
 
   const DAYS = __DAYS_JSON__;
   const PARTS = __PARTS_JSON__;
-  const BOOK_URL = '__BOOK_URL__';   // 인쇄용 77쪽 PDF 교재 링크 (크몽 승인 후 교체 가능)
+  /* 홈 하단 링크 (표준 2단 레이아웃)
+     - 윗줄: 📖 PDF 학습 자료실 → BLOG_URL
+     - 아랫줄: ▶ 영상 보기 → VIDEO_URL, KMONG_URL을 채우면 🛒 PDF 교재 구매가 함께 표시된다. */
+  const BLOG_URL = '__BLOG_URL__';
+  const VIDEO_URL = '__VIDEO_URL__';
+  const KMONG_URL = '__KMONG_URL__';
   const TOTAL = 60;
   const CIRCLED = ['①','②','③','④','⑤'];
 
@@ -956,15 +969,30 @@ button:focus-visible{ outline:3px solid var(--mint-deep); outline-offset:2px; }
       todayHtml +
       wrongCtaHtml() +
       '<div class="parts">' + partsHtml + '</div>' +
-      '<div class="home-book">' +
-        '<a class="btn-book" id="book-link" href="' + BOOK_URL + '" target="_blank" rel="noopener">📖 인쇄용 77쪽 PDF 교재 보러 가기</a>' +
-        '<p class="home-book-sub">종이로 풀고 싶을 때 눌러 보세요 · 새 창에서 열려요</p>' +
-      '</div>' +
+      homeLinksHtml() +
       '<div class="home-reset">' +
         '<button class="btn-reset" data-act="reset-all">' + icon('refresh') + ' 처음부터 다시 풀기</button>' +
       '</div>' +
       '<p class="home-foot">엄마표 학습 자료실 · 술술 풀리는 한자</p>' +
     '</div>';
+  }
+
+  /* 홈 하단 2단 링크
+     1줄: 📖 PDF 학습 자료실 (전체 폭 배너)
+     2줄: ▶ 영상 보기 + (KMONG_URL이 비어 있지 않을 때만) 🛒 PDF 교재 구매
+     KMONG_URL이 ''이면 구매 버튼은 hidden으로 숨기고 영상 보기가 한 줄을 꽉 채운다. */
+  function homeLinksHtml(){
+    const hasKmong = KMONG_URL.trim() !== '';
+    return '<div class="home-links" id="home-links">' +
+      '<a class="btn-link btn-link-blog" id="blog-link" href="' + BLOG_URL + '" target="_blank" rel="noopener noreferrer">📖 PDF 학습 자료실</a>' +
+      '<div class="home-links-row">' +
+        '<a class="btn-link" id="video-link" href="' + VIDEO_URL + '" target="_blank" rel="noopener noreferrer">▶ 영상 보기</a>' +
+        '<a class="btn-link" id="kmong-link"' + (hasKmong ? ' href="' + KMONG_URL + '"' : '') +
+          ' target="_blank" rel="noopener noreferrer"' +
+          (hasKmong ? '' : ' hidden aria-hidden="true" tabindex="-1"') + '>🛒 PDF 교재 구매</a>' +
+      '</div>' +
+    '</div>' +
+    '<p class="home-links-sub">누르면 새 창에서 열려요</p>';
   }
 
   function wrongCtaHtml(){

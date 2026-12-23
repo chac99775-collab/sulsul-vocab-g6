@@ -18,9 +18,13 @@ import book_data  # noqa: E402
 
 DAYS = book_data.DAYS
 
-# 홈 화면 하단 교재 링크 버튼의 주소. 크몽 승인 후 교체할 때는 이 값만 바꾸고 다시 빌드한다.
-BOOK_URL = "https://blog.naver.com/narcoticsh"
-BOOK_LABEL = "📖 인쇄용 77쪽 PDF 교재 보러 가기"
+# 홈 화면 하단 링크 (표준 2단 레이아웃). 주소를 바꿀 때는 이 값만 고치고 다시 빌드한다.
+BLOG_URL = "https://blog.naver.com/narcoticsh"          # 윗줄: 📖 PDF 학습 자료실
+VIDEO_URL = "https://www.youtube.com/@sulsul_hanja"    # 아랫줄: ▶ 영상 보기
+KMONG_URL = ""                                          # 아랫줄: 🛒 PDF 교재 구매 (크몽 승인 후 URL을 넣으면 자동 표시)
+LABEL_BLOG = "📖 PDF 학습 자료실"
+LABEL_VIDEO = "▶ 영상 보기"
+LABEL_KMONG = "🛒 PDF 교재 구매"
 
 PART_META = {
     1: {"title": "감정 · 태도 · 성격", "range": "Day 01–15"},
@@ -178,19 +182,40 @@ def main():
     with open(src_path, "r", encoding="utf-8") as f:
         html = f.read()
     assert "__DAYS_JSON__" in html and "__PARTS_JSON__" in html
-    assert html.count("__BOOK_URL__") == 1, html.count("__BOOK_URL__")
+    for ph in ("__BLOG_URL__", "__VIDEO_URL__", "__KMONG_URL__"):
+        assert html.count(ph) == 1, (ph, html.count(ph))
+    assert "__BOOK_URL__" not in html
     html = (html.replace("__DAYS_JSON__", days_json).replace("__PARTS_JSON__", parts_json)
-                .replace("__BOOK_URL__", BOOK_URL))
+                .replace("__BLOG_URL__", BLOG_URL).replace("__VIDEO_URL__", VIDEO_URL)
+                .replace("__KMONG_URL__", KMONG_URL))
 
     assert "겨울방학" not in html
-    assert "__BOOK_URL__" not in html
-    # 외부 링크/리소스는 홈 하단 교재 버튼(blog.naver.com) 하나만 허용한다.
-    ext = re.findall(r'(?:src|href)\s*=\s*["\']((?:https?:)?//[^"\']*)["\']', html)
-    bad = [u for u in ext if u != BOOK_URL]
+    for ph in ("__DAYS_JSON__", "__PARTS_JSON__", "__BOOK_URL__",
+               "__BLOG_URL__", "__VIDEO_URL__", "__KMONG_URL__"):
+        assert ph not in html, ph
+    # 하단 링크 상수 3개는 index.html 스크립트 상단에 그대로 박혀 있어야 한다.
+    assert ("const BLOG_URL = '" + BLOG_URL + "';") in html
+    assert ("const VIDEO_URL = '" + VIDEO_URL + "';") in html
+    assert ("const KMONG_URL = '" + KMONG_URL + "';") in html
+    assert "const BOOK_URL" not in html
+    assert html.count(BLOG_URL) == 1, html.count(BLOG_URL)
+    assert html.count(VIDEO_URL) == 1, html.count(VIDEO_URL)
+    if KMONG_URL:
+        assert html.count(KMONG_URL) == 1, html.count(KMONG_URL)
+        assert 'hidden aria-hidden="true" tabindex="-1"' in html  # 숨김 분기는 코드에 남는다
+    # 이 페이지가 가리키는 외부 주소는 하단 링크 3종(크몽은 값이 있을 때만)뿐이어야 한다.
+    ext = re.findall(r'https?://[^\s"\'<>]+', html)
+    allowed = {BLOG_URL, VIDEO_URL} | ({KMONG_URL} if KMONG_URL else set())
+    bad = [u for u in ext if u not in allowed]
     assert not bad, bad
-    assert html.count(BOOK_URL) == 1, html.count(BOOK_URL)
-    assert BOOK_LABEL in html
-    assert ("href=\"' + BOOK_URL + '\" target=\"_blank\" rel=\"noopener\">" + BOOK_LABEL) in html
+    assert html.count(BLOG_URL) == 1 and html.count(VIDEO_URL) == 1
+    # 2단 레이아웃 마크업 확인
+    for anchor_id, label in (("blog-link", LABEL_BLOG), ("video-link", LABEL_VIDEO), ("kmong-link", LABEL_KMONG)):
+        assert ('id="' + anchor_id + '"') in html, anchor_id
+        assert (">" + label + "</a>") in html, label
+    assert html.count('rel="noopener noreferrer"') == 3, html.count('rel="noopener noreferrer"')
+    assert 'class="home-links-row"' in html and "function homeLinksHtml()" in html
+    assert "const hasKmong = KMONG_URL.trim() !== '';" in html
 
     out_path = os.path.join(HERE, "index.html")
     with open(out_path, "w", encoding="utf-8") as f:
