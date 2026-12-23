@@ -1,0 +1,1531 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FBF6EA">
+<title>초6 핵심 어휘 60일 완성 · 복습 퀴즈</title>
+<meta name="description" content="초6 핵심 어휘 60일 완성 · 복습 퀴즈 — 하루 5낱말 · 3문제로 60일 완주">
+<style>
+/* =====================================================================
+   초6 핵심 어휘 60일 완성 · 복습 퀴즈 — 웹페이지 스타일
+   이 화면이 될 수 있었던 것 세 가지:
+     (1) 책상 위 60칸 별 스탬프 달력
+     (2) 어휘집 표지의 남색 하드커버 노트
+     (3) 교실 벽 분필 별판
+   고른 것: (1) 어휘집 PDF와 한 벌인 따뜻한 크림색 종이(#FBF6EA) 위에
+   남색 표지 패널(#1E3557)과 파스텔 4파트 선반(복숭아·하늘·민트·라벤더),
+   퀴즈를 마친 날에는 금빛 별 스탬프가 찍힌다.
+   배치: 한 줄 스크롤 — 표지 → 오늘 할 공부 → Part 1~4 스탬프판.
+   ===================================================================== */
+:root{
+  --cream:#FBF6EA;
+  --paper:#FFFDF8;
+  --navy:#1E3557;
+  --navy2:#2C4A72;
+  --ink:#253244;
+  --sub:#5E6E82;
+  --line:#E7DEC9;
+  --line2:#D9E1EA;
+  --mint:#8FD9CB;
+  --mint-deep:#1F7F72;
+  --mint-soft:#E4F5F1;
+  --mint-ink:#FFFFFF;
+  --sun:#F6C85F;
+  --sun-soft:#FBF0D0;
+  --sun-ink:#7A5A12;
+  --gold:#E8A317;
+  --coral:#C6472B;
+  --coral-soft:#FBE4DC;
+  --badge:#C6472B;
+  --btn-bg:#1E3557;
+  --btn-ink:#FFFDF8;
+  --btn-shadow:0 6px 14px rgba(30,53,87,.22);
+  --mint-btn-bg:#1F7F72;
+  --mint-btn-ink:#FFFFFF;
+  --cur:#1E3557;
+  --tab-on:#1E3557;
+  --tab-bg:#E4F5F1;
+  --blob1:#E4F5F1;
+  --blob2:#FDE6DA;
+  --shadow:0 8px 24px rgba(30,53,87,.08);
+  --font-body:'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+  --font-disp:'Jua', 'Pretendard', sans-serif;
+  --tabbar-h:66px;
+}
+[data-part="1"]{ --p-accent:#F6B79A; --p-soft:#FDE6DA; --p-deep:#A6431F; --p-solid:#A6431F; }
+[data-part="2"]{ --p-accent:#9CC9EE; --p-soft:#E2EFFB; --p-deep:#255D92; --p-solid:#255D92; }
+[data-part="3"]{ --p-accent:#8ED9CB; --p-soft:#E0F4F0; --p-deep:#14695F; --p-solid:#14695F; }
+[data-part="4"]{ --p-accent:#BDB1EA; --p-soft:#E9E4FA; --p-deep:#53409E; --p-solid:#53409E; }
+
+@media (prefers-color-scheme: dark){
+  :root{
+    --cream:#101B2D;
+    --paper:#1B2B44;
+    --ink:#EEF2F8;
+    --sub:#A9B8CC;
+    --line:#2C4160;
+    --line2:#31476A;
+    --mint:#6FC7B7;
+    --mint-deep:#7FD8C8;
+    --mint-soft:#173B3A;
+    --mint-ink:#0B1F1D;
+    --sun-soft:#3A3117;
+    --sun-ink:#F3D583;
+    --gold:#F6C85F;
+    --coral:#F08A70;
+    --coral-soft:#3E2420;
+    --badge:#C6472B;
+    --btn-bg:#8FD9CB;
+    --btn-ink:#102B28;
+    --btn-shadow:none;
+    --mint-btn-bg:#2B9C8C;
+    --mint-btn-ink:#061512;
+    --cur:#F8E3A3;
+    --tab-on:#F8E3A3;
+    --tab-bg:#1E3B45;
+    --blob1:#173B3A;
+    --blob2:#3A2620;
+    --shadow:none;
+  }
+  [data-part="1"]{ --p-soft:#3B251E; --p-deep:#F7B89C; }
+  [data-part="2"]{ --p-soft:#1C3049; --p-deep:#A8D2F4; }
+  [data-part="3"]{ --p-soft:#163632; --p-deep:#93DDD0; }
+  [data-part="4"]{ --p-soft:#2A2446; --p-deep:#C5B9F0; }
+  .hero{ background:linear-gradient(160deg,#213E68 0%,#182D4D 100%); }
+  .hero-ring-in{ background:#1B3152; }
+  .part-bar{ background:rgba(255,255,255,.14); }
+  .learn-btn{ color:var(--mint-deep); }
+  .learn-btn.on{ background:var(--mint-deep); color:#0B1F1D; }
+  .opt-flag{ color:#0B1F1D; }
+  .fb-ans span{ background:#253244; }
+  .rc-day{ color:#fff; }
+  .part-tag{ color:#fff; }
+  .wc-lbl{ color:#fff; }
+  .rc-mean span{ color:#fff; }
+  .opt.correct .opt-mark{ color:#0B1F1D; }
+  .opt.wrong .opt-mark{ color:#fff; }
+}
+
+*{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html{ background:var(--cream); }
+html, body{ margin:0; padding:0; max-width:100%; overflow-x:hidden; }
+body{
+  font-family:var(--font-body);
+  color:var(--ink);
+  background:var(--cream);
+  line-height:1.55;
+  -webkit-text-size-adjust:100%;
+  min-height:100vh;
+  min-height:100dvh;
+}
+body::before{
+  content:""; position:fixed; z-index:-1; top:-100px; right:-90px;
+  width:300px; height:300px; border-radius:50%; background:var(--blob1); opacity:.85;
+}
+body::after{
+  content:""; position:fixed; z-index:-1; bottom:-110px; left:-100px;
+  width:300px; height:300px; border-radius:50%; background:var(--blob2); opacity:.6;
+}
+h1,h2,h3,p{ margin:0; }
+button{
+  font:inherit; color:inherit; border:0; background:none; padding:0; margin:0;
+  cursor:pointer; touch-action:manipulation;
+}
+button:focus-visible{ outline:3px solid var(--mint-deep); outline-offset:2px; }
+.ic{ width:20px; height:20px; display:inline-block; vertical-align:middle; flex:0 0 auto; }
+
+.view{
+  width:100%; max-width:520px; margin:0 auto;
+  padding:14px 14px calc(var(--tabbar-h) + 30px + env(safe-area-inset-bottom));
+}
+.view.no-tabs{ padding-bottom:calc(28px + env(safe-area-inset-bottom)); }
+
+/* ---------- 표지 (hero) ---------- */
+.hero{
+  position:relative; overflow:hidden; color:#fff;
+  background:linear-gradient(160deg,#264471 0%,#1E3557 55%,#182C49 100%);
+  border-radius:28px; padding:20px 18px 18px;
+  box-shadow:0 14px 30px rgba(30,53,87,.22);
+}
+.hero::before{
+  content:""; position:absolute; width:170px; height:170px; border-radius:50%;
+  background:rgba(143,217,203,.13); top:-60px; right:-48px;
+}
+.hero::after{
+  content:""; position:absolute; width:90px; height:90px; border-radius:50%;
+  background:rgba(246,200,95,.09); bottom:-44px; left:-28px;
+}
+.hero-top{ position:relative; display:flex; align-items:flex-start; justify-content:space-between; gap:10px; }
+.hero-copy{ min-width:0; }
+.hero-eyebrow{
+  display:inline-block; background:var(--mint); color:#143A36;
+  font-size:11.5px; font-weight:800; letter-spacing:.01em;
+  padding:5px 11px; border-radius:999px;
+}
+.hero-title{
+  font-family:var(--font-disp); font-weight:400; font-size:clamp(30px, 9vw, 36px);
+  line-height:1.13; margin:12px 0 6px; letter-spacing:-.01em; color:#fff;
+}
+.hero-title em{ font-style:normal; color:#F8E3A3; }
+.hero-sub{ color:#C9D6E6; font-size:13.5px; font-weight:600; word-break:keep-all; }
+.hero-ring{
+  flex:0 0 auto; width:106px; height:106px; border-radius:50%;
+  background:conic-gradient(var(--mint) calc(var(--p, 0) * 1%), rgba(255,255,255,.14) 0);
+  display:grid; place-items:center; margin-top:2px;
+}
+.hero-ring-in{
+  width:88px; height:88px; border-radius:50%; background:#1E3557;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.05;
+}
+.hero-ring-in b{ font-family:var(--font-disp); font-weight:400; font-size:28px; color:var(--mint); }
+.hero-ring-in b small{ font-family:var(--font-body); font-size:13px; font-weight:700; color:#C9D6E6; }
+.hero-ring-in span{ font-size:10.5px; color:#C9D6E6; font-weight:700; margin-top:3px; }
+.hero-stats{ position:relative; display:flex; flex-wrap:wrap; gap:7px; margin-top:14px; }
+.hero-stat{
+  display:inline-flex; align-items:center; gap:5px;
+  background:rgba(255,255,255,.1); border-radius:999px; padding:5px 11px;
+  font-size:12px; font-weight:600; color:#DCE7F4;
+}
+.hero-stat b{ color:#fff; font-weight:800; }
+.hero-stat .ic{ width:14px; height:14px; color:#F6C85F; }
+.hero-stat .ic.book{ color:var(--mint); }
+
+/* ---------- 오늘 할 공부 ---------- */
+.today{
+  position:relative; overflow:hidden; margin-top:12px;
+  background:var(--paper); border:1.5px solid var(--line); border-radius:24px;
+  padding:15px 16px 16px; box-shadow:var(--shadow);
+}
+.today::after{
+  content:""; position:absolute; right:-34px; top:-34px; width:120px; height:120px;
+  border-radius:50%; background:var(--p-soft); opacity:.75; pointer-events:none;
+}
+.today > *{ position:relative; z-index:1; }
+.today-kicker{
+  display:inline-block; font-size:11.5px; font-weight:800; color:var(--p-deep);
+  background:var(--p-soft); padding:4px 10px; border-radius:999px;
+}
+.today-day{
+  font-family:var(--font-disp); font-weight:400; font-size:27px; line-height:1.15;
+  color:var(--ink); margin-top:7px;
+}
+.today-theme{
+  font-family:var(--font-disp); font-weight:400; font-size:19px; line-height:1.3;
+  color:var(--p-deep); margin-top:1px; word-break:keep-all;
+}
+.today-sub{ margin:6px 0 13px; font-size:13px; color:var(--sub); font-weight:600; word-break:keep-all; }
+
+/* ---------- 버튼 ---------- */
+.btn-primary{
+  display:inline-flex; align-items:center; justify-content:center; gap:7px;
+  min-height:52px; padding:0 18px; border-radius:16px;
+  background:var(--btn-bg); color:var(--btn-ink);
+  font-weight:800; font-size:16px; letter-spacing:-.01em;
+  box-shadow:var(--btn-shadow);
+  transition:transform .12s ease, filter .15s ease;
+}
+.btn-primary .ic{ width:18px; height:18px; }
+.btn-primary.wide{ width:100%; }
+.btn-mint{
+  display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  min-height:50px; padding:0 16px; border-radius:16px;
+  background:var(--mint-btn-bg); color:var(--mint-btn-ink);
+  font-weight:800; font-size:15.5px;
+  transition:transform .12s ease;
+}
+.btn-mint.wide{ width:100%; min-height:52px; font-size:16px; }
+.btn-ghost{
+  display:inline-flex; align-items:center; justify-content:center;
+  width:100%; min-height:48px; border-radius:16px;
+  border:1.5px solid var(--line); color:var(--sub); font-weight:700; font-size:15px;
+  background:transparent;
+}
+.btn-primary:active, .btn-mint:active, .btn-ghost:active,
+.learn-btn:active, .pg-btn:active, .icon-btn:active, .seg-btn:active,
+.day-tile:active, .tab:active, .btn-soft:active{ transform:scale(.97); }
+
+/* ---------- Part 스탬프판 ---------- */
+.parts{ display:grid; gap:13px; margin-top:13px; }
+.part{
+  background:var(--p-soft); border-radius:24px; padding:14px 13px 15px; min-width:0;
+}
+.part-head{ display:flex; align-items:center; gap:9px; }
+.part-tag{
+  flex:0 0 auto; font-family:var(--font-disp); font-weight:400; font-size:14.5px;
+  line-height:1.3; color:#fff; background:var(--p-solid);
+  padding:4px 10px 3px; border-radius:999px; white-space:nowrap;
+}
+.part-title-wrap{ flex:1; min-width:0; line-height:1.25; }
+.part-title-wrap h2{
+  font-size:14.5px; font-weight:800; color:var(--ink);
+  line-height:1.25; word-break:keep-all; overflow-wrap:anywhere;
+}
+.part-title-wrap p{ font-size:11.5px; font-weight:700; color:var(--p-deep); margin-top:1px; }
+.part-count{
+  flex:0 0 auto; font-size:12px; font-weight:700; color:var(--p-deep);
+  background:var(--paper); border-radius:999px; padding:3px 9px;
+}
+.part-count b{ font-weight:800; }
+.part-bar{
+  height:8px; border-radius:999px; background:rgba(255,255,255,.62);
+  overflow:hidden; margin:10px 1px 12px;
+}
+.part-bar i{
+  display:block; height:100%; border-radius:999px; background:var(--p-solid);
+  transition:width .4s ease;
+}
+.day-grid{ display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); gap:8px; }
+.day-tile{
+  position:relative; min-height:58px; border-radius:16px; padding:4px 2px 5px;
+  background:var(--paper); color:var(--p-deep);
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0;
+  border:2px solid transparent;
+  box-shadow:0 1px 0 rgba(30,53,87,.07);
+  transition:transform .12s ease;
+}
+.dt-num{ font-family:var(--font-disp); font-weight:400; font-size:21px; line-height:1.08; }
+.dt-mark{ height:15px; display:flex; align-items:center; justify-content:center; }
+.dt-dot{ width:4px; height:4px; border-radius:50%; background:var(--p-accent); opacity:.8; display:block; }
+.dt-today{ font-size:10px; font-weight:800; letter-spacing:.02em; color:var(--p-deep); line-height:1; }
+.dt-star{ width:15px; height:15px; color:var(--gold); transform:rotate(-8deg); display:block; }
+.day-tile.done{ box-shadow:0 1px 0 rgba(30,53,87,.07), inset 0 0 0 1.5px var(--p-accent); }
+.day-tile.current{ border-color:var(--cur); }
+.day-tile.current .dt-num{ color:var(--ink); }
+.home-foot{
+  text-align:center; font-size:11.5px; font-weight:600; color:var(--sub);
+  margin-top:10px; letter-spacing:.01em;
+}
+.home-wrong{ margin-top:11px; }
+.home-reset{ text-align:center; margin-top:18px; }
+.btn-reset{
+  display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  min-height:44px; padding:0 16px; border-radius:999px;
+  border:1.5px solid var(--line); background:var(--paper); color:var(--sub);
+  font-size:13px; font-weight:800; transition:transform .12s ease;
+}
+.btn-reset .ic{ width:15px; height:15px; }
+.btn-reset:active{ transform:scale(.97); }
+.home-book{ margin-top:16px; }
+.btn-book{
+  display:flex; align-items:center; justify-content:center; gap:8px;
+  width:100%; max-width:420px; min-height:52px; margin:0 auto; padding:0 16px;
+  border-radius:16px; border:1.5px solid var(--mint);
+  background:var(--mint-soft); color:var(--ink);
+  font-weight:800; font-size:15.5px; letter-spacing:-.01em; text-align:center;
+  text-decoration:none; word-break:keep-all;
+  transition:transform .12s ease;
+}
+.btn-book:active{ transform:scale(.97); }
+.btn-book:focus-visible{ outline:3px solid var(--mint-deep); outline-offset:2px; }
+.home-book-sub{
+  text-align:center; font-size:11.5px; font-weight:600; color:var(--sub);
+  margin-top:7px; letter-spacing:.01em;
+}
+
+/* ---------- Day 화면 ---------- */
+.day-head{ display:flex; align-items:center; gap:8px; }
+.icon-btn{
+  width:44px; height:44px; flex:0 0 44px; border-radius:50%;
+  display:grid; place-items:center; background:var(--paper);
+  border:1.5px solid var(--line); color:var(--ink);
+  transition:transform .12s ease;
+}
+.icon-btn .ic{ width:22px; height:22px; }
+.day-head-mid{ flex:1; min-width:0; display:flex; flex-direction:column; line-height:1.22; }
+.day-head-mid b{ font-family:var(--font-disp); font-weight:400; font-size:20px; color:var(--ink); }
+.day-head-mid span{
+  font-size:12px; font-weight:700; color:var(--sub);
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.day-part{
+  flex:0 0 auto; background:var(--p-soft); color:var(--p-deep);
+  font-weight:800; font-size:12px; padding:5px 10px; border-radius:999px;
+}
+.seg{
+  display:flex; gap:4px; padding:4px; margin-top:11px;
+  background:var(--p-soft); border-radius:999px;
+}
+.seg-btn{
+  flex:1; min-width:0; min-height:44px; border-radius:999px;
+  display:flex; align-items:center; justify-content:center; gap:5px;
+  font-weight:800; font-size:14px; color:var(--p-deep);
+  transition:transform .12s ease, background .15s ease;
+}
+.seg-btn span{ font-size:11.5px; font-weight:800; opacity:.85; }
+.seg-btn.active{ background:var(--paper); color:var(--ink); box-shadow:0 2px 6px rgba(30,53,87,.12); }
+.seg-btn.active span{ color:var(--p-deep); opacity:1; }
+
+.stage{ margin-top:12px; min-width:0; }
+.word-card{
+  background:var(--paper); border:1.5px solid var(--line); border-radius:28px;
+  padding:18px 18px 16px; box-shadow:var(--shadow);
+  display:flex; flex-direction:column; min-height:396px; min-width:0;
+}
+.word-card.next{ animation:cardNext .22s ease; }
+.word-card.prev{ animation:cardPrev .22s ease; }
+.wc-head{ display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.wc-count{
+  flex:0 0 auto; font-size:12px; font-weight:800; color:var(--sub);
+  background:var(--cream); border:1px solid var(--line); padding:4px 10px; border-radius:999px;
+}
+.wc-tag{
+  min-width:0; font-size:12px; font-weight:800; color:var(--p-deep);
+  background:var(--p-soft); padding:4px 10px; border-radius:999px;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.wc-word{
+  font-family:var(--font-disp); font-weight:400;
+  font-size:clamp(30px, 8.8vw, 40px); line-height:1.18; letter-spacing:-.01em;
+  color:var(--ink); margin:16px 0 3px; word-break:keep-all; overflow-wrap:anywhere;
+}
+.wc-hanja{ display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 9px; margin-bottom:2px; }
+.wc-hanja span{ font-size:21px; font-weight:800; color:var(--p-deep); letter-spacing:.03em; }
+.wc-hanja small{ font-size:12.5px; font-weight:600; color:var(--sub); }
+.wc-tags{ display:flex; flex-wrap:wrap; gap:6px; margin:5px 0 2px; }
+.wc-tagbd{
+  display:inline-flex; align-items:center; gap:6px; max-width:100%;
+  padding:4px 11px 4px 5px; border-radius:999px;
+  background:var(--p-soft); color:var(--p-deep);
+  font-size:13.5px; font-weight:800; line-height:1.35; word-break:keep-all;
+}
+.wc-tagbd i{
+  flex:0 0 auto; font-style:normal; font-size:11px; font-weight:800; letter-spacing:.01em;
+  padding:2px 8px; border-radius:999px; background:var(--p-solid); color:#fff;
+}
+.wc-tagbd.opp i{ background:var(--coral); }
+.wc-block{ margin-top:12px; padding:11px 13px 12px; border-radius:16px; }
+.wc-block.mean{ background:var(--mint-soft); }
+.wc-block.ex{ background:var(--sun-soft); margin-bottom:14px; }
+.wc-lbl{
+  display:inline-block; font-size:11px; font-weight:800; letter-spacing:.02em;
+  padding:2px 8px; border-radius:999px; margin-bottom:5px; line-height:1.45;
+}
+.mean .wc-lbl{ background:var(--mint-deep); color:var(--mint-ink); }
+.ex .wc-lbl{ background:#F6C85F; color:#4A3608; }
+.wc-block p{ font-size:16px; line-height:1.62; color:var(--ink); font-weight:500; word-break:keep-all; overflow-wrap:anywhere; }
+.mean p{ font-weight:700; font-size:17px; line-height:1.55; }
+.learn-btn{
+  margin-top:auto; width:100%; min-height:52px; border-radius:16px;
+  border:2px solid var(--mint-deep); background:var(--paper); color:var(--mint-deep);
+  display:flex; align-items:center; justify-content:center; gap:7px;
+  font-weight:800; font-size:16px; transition:transform .12s ease, background .15s ease, color .15s ease;
+}
+.learn-btn .ic{ width:19px; height:19px; }
+.learn-btn.on{ background:var(--mint-deep); color:var(--mint-ink); }
+
+.pager{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:11px; }
+.pg-btn{
+  width:48px; height:48px; flex:0 0 48px; border-radius:50%;
+  background:var(--paper); border:1.5px solid var(--line); color:var(--ink);
+  display:grid; place-items:center; box-shadow:var(--shadow);
+  transition:transform .12s ease;
+}
+.pg-btn .ic{ width:22px; height:22px; }
+.pg-btn:disabled{ opacity:.32; box-shadow:none; }
+.dots{ flex:1; display:flex; align-items:center; justify-content:center; gap:7px; }
+.dot{ width:11px; height:11px; border-radius:50%; background:var(--line); display:block; }
+.dot.ok{ background:var(--mint); }
+.dot.on{ width:24px; border-radius:999px; background:var(--p-solid); }
+.to-quiz{ margin-top:11px; }
+
+/* ---------- 퀴즈 ---------- */
+.quiz{ margin-top:12px; }
+.quiz-meta{ display:flex; align-items:center; justify-content:space-between; padding:0 3px 8px; }
+.q-count{ font-size:13px; font-weight:800; color:var(--p-deep); }
+.q-pips{ display:flex; gap:5px; }
+.q-pips i{ width:20px; height:6px; border-radius:999px; background:var(--p-soft); display:block; }
+.q-pips i.on{ background:var(--p-deep); opacity:.5; }
+.q-pips i.ok{ background:var(--mint-deep); }
+.q-pips i.bad{ background:var(--coral); }
+.q-card{
+  background:var(--paper); border:1.5px solid var(--line); border-radius:26px;
+  padding:17px 16px 18px; box-shadow:var(--shadow);
+}
+.q-type{
+  display:inline-block; font-size:11.5px; font-weight:800; color:var(--p-deep);
+  background:var(--p-soft); padding:4px 10px; border-radius:999px;
+}
+.q-text{
+  font-size:19.5px; line-height:1.55; font-weight:800; color:var(--ink);
+  margin:11px 0 15px; word-break:keep-all; overflow-wrap:anywhere;
+}
+.blank{
+  display:inline-block; width:74px; max-width:60%; height:1.18em; margin:0 3px;
+  vertical-align:-.18em; border-bottom:2.5px dashed var(--p-deep);
+  border-radius:4px 4px 0 0; background:var(--p-soft);
+}
+.opts{ display:flex; flex-direction:column; gap:9px; }
+.opt{
+  display:flex; align-items:center; gap:10px; width:100%; min-height:54px;
+  padding:9px 12px; border-radius:16px; text-align:left;
+  background:var(--cream); border:2px solid var(--line); color:var(--ink);
+  font-size:16.5px; font-weight:700;
+  transition:transform .12s ease, border-color .15s ease, background .15s ease;
+}
+.opt-mark{
+  flex:0 0 auto; width:28px; height:28px; border-radius:50%;
+  background:var(--paper); border:1.5px solid var(--line); color:var(--sub);
+  display:grid; place-items:center; font-size:13.5px; font-weight:800;
+}
+.opt-text{ flex:1; min-width:0; line-height:1.4; word-break:keep-all; overflow-wrap:anywhere; }
+.opt-flag{
+  flex:0 0 auto; width:26px; height:26px; border-radius:50%;
+  background:var(--mint-deep); color:#fff; display:grid; place-items:center;
+  font-weight:900; font-size:14px;
+}
+.opt-flag.x{ background:var(--coral); color:#fff; }
+.opt-flag .ic{ width:15px; height:15px; }
+.opt.correct{ border-color:var(--mint-deep); background:var(--mint-soft); }
+.opt.correct .opt-mark{ background:var(--mint-deep); border-color:var(--mint-deep); color:#fff; }
+.opt.wrong{ border-color:var(--coral); background:var(--coral-soft); }
+.opt.wrong .opt-mark{ background:var(--coral); border-color:var(--coral); color:#fff; }
+.opt:disabled{ opacity:1; transform:none; cursor:default; }
+.opt:disabled:not(.correct):not(.wrong){ background:var(--paper); color:var(--sub); }
+.opt:disabled:not(.correct):not(.wrong) .opt-mark{ color:var(--sub); }
+.opt:not(:disabled):active{ transform:scale(.98); }
+
+.ox-row{ display:grid; grid-template-columns:1fr 1fr; gap:11px; }
+.ox-btn{
+  position:relative; min-height:112px; border-radius:22px;
+  background:var(--cream); border:2px solid var(--line); color:var(--ink);
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
+  transition:transform .12s ease, border-color .15s ease, background .15s ease;
+}
+.ox-glyph{ font-family:var(--font-disp); font-weight:400; font-size:46px; line-height:1; }
+.ox-cap{ font-size:12px; font-weight:700; color:var(--sub); }
+.ox-btn.correct{ border-color:var(--mint-deep); background:var(--mint-soft); }
+.ox-btn.correct .ox-glyph{ color:var(--mint-deep); }
+.ox-btn.wrong{ border-color:var(--coral); background:var(--coral-soft); }
+.ox-btn.wrong .ox-glyph{ color:var(--coral); }
+.ox-btn:disabled{ transform:none; cursor:default; }
+.ox-btn:disabled:not(.correct):not(.wrong){ background:var(--paper); }
+.ox-btn:disabled:not(.correct):not(.wrong) .ox-glyph{ color:var(--sub); }
+.ox-btn .opt-flag{ position:absolute; top:9px; right:9px; }
+.ox-btn:not(:disabled):active{ transform:scale(.97); }
+
+.fb{
+  margin-top:12px; padding:15px 15px 15px; border-radius:22px;
+  background:var(--paper); border:1.5px solid var(--line);
+  animation:fbIn .22s ease;
+}
+.fb.ok{ background:var(--mint-soft); border-color:var(--mint); }
+.fb.bad{ background:var(--coral-soft); border-color:var(--coral); }
+.fb-top{ display:flex; align-items:center; gap:8px; }
+.fb-badge{ font-size:11.5px; font-weight:800; color:#fff; padding:3px 9px; border-radius:999px; }
+.fb.ok .fb-badge{ background:var(--mint-deep); }
+.fb.ok .fb-badge{ color:var(--mint-ink); }
+.fb.bad .fb-badge{ background:var(--coral); }
+.fb.bad .fb-badge{ color:#fff; }
+.fb-title{ font-family:var(--font-disp); font-weight:400; font-size:20px; color:var(--ink); }
+.fb-ans{ margin-top:9px; font-size:15px; font-weight:800; color:var(--ink); word-break:keep-all; }
+.fb-ans span{
+  display:inline-block; font-size:11px; font-weight:800; color:#fff;
+  background:#253244; padding:2px 8px; border-radius:999px; margin-right:6px; vertical-align:1.5px;
+}
+.fb-ans small{ font-size:12.5px; font-weight:700; color:var(--sub); }
+.fb-word{ margin-top:7px; font-size:14.5px; line-height:1.6; color:var(--ink); word-break:keep-all; }
+.fb-word b{ font-weight:800; }
+.fb-word + .fb-word{ margin-top:4px; padding-top:6px; border-top:1px dashed var(--line); }
+.fb-tag{
+  display:inline-flex; align-items:center; gap:6px; margin-top:7px;
+  padding:3px 10px 3px 4px; border-radius:999px; background:var(--p-soft);
+  color:var(--p-deep); font-size:12.5px; font-weight:800; word-break:keep-all;
+}
+.fb-tag i{ font-style:normal; font-size:10.5px; padding:1px 7px; border-radius:999px; background:var(--p-solid); color:#fff; }
+.fb-tag.opp i{ background:var(--coral); }
+.fb-tip{ margin-top:7px; font-size:13px; line-height:1.55; color:var(--sub); word-break:keep-all; }
+.fb-tip span{ font-weight:800; color:var(--p-deep); margin-right:6px; }
+.fb-save{ margin-top:7px; font-size:12.5px; font-weight:700; color:var(--coral); }
+.fb-save.good{ color:var(--mint-deep); }
+.fb .btn-primary{ margin-top:13px; }
+
+/* ---------- 결과 ---------- */
+.result{ text-align:center; padding:24px 4px 4px; }
+.stamp-big{
+  width:132px; height:132px; margin:0 auto 14px; border-radius:50%;
+  background:var(--sun-soft); border:5px solid #F0B429;
+  display:grid; place-items:center; transform:rotate(-8deg);
+  box-shadow:0 8px 20px rgba(240,180,41,.25);
+}
+.stamp-big .ic{ width:66px; height:66px; color:var(--gold); transform:rotate(4deg); }
+.stamp-big.land{ animation:stampLand .55s cubic-bezier(.2,1.4,.4,1) both; }
+.result-title{ font-family:var(--font-disp); font-weight:400; font-size:28px; color:var(--ink); }
+.result-score{ margin-top:5px; font-size:15px; font-weight:700; color:var(--sub); }
+.result-score b{ font-family:var(--font-disp); font-weight:400; font-size:26px; color:var(--p-deep); }
+.result-msg{ margin-top:9px; font-size:15px; font-weight:600; color:var(--ink); word-break:keep-all; }
+.result-tip{
+  margin-top:15px; padding:13px 15px; text-align:left; border-radius:18px;
+  background:var(--paper); border:1.5px solid var(--line);
+}
+.result-tip span{ font-size:11.5px; font-weight:800; color:var(--p-deep); }
+.result-tip p{ margin-top:4px; font-size:14px; line-height:1.6; color:var(--ink); word-break:keep-all; }
+.result-actions{ margin-top:17px; display:flex; flex-direction:column; gap:9px; }
+
+/* ---------- 오답 노트 ---------- */
+.note-head{ padding:6px 3px 2px; }
+.note-cta{ margin-top:10px; }
+.note-head h1{ font-family:var(--font-disp); font-weight:400; font-size:26px; color:var(--ink); }
+.note-head p{ margin-top:4px; font-size:13.5px; font-weight:700; color:var(--sub); }
+.note-list{ display:grid; gap:11px; margin-top:11px; }
+.rev-card{
+  background:var(--paper); border:1.5px solid var(--line); border-radius:22px;
+  padding:14px 14px 15px; box-shadow:var(--shadow); min-width:0;
+}
+.rc-top{ display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+.rc-day{ font-size:11.5px; font-weight:800; color:#fff; background:var(--p-solid); padding:3px 9px; border-radius:999px; }
+.rc-theme{
+  font-size:11.5px; font-weight:700; color:var(--p-deep); background:var(--p-soft);
+  padding:3px 9px; border-radius:999px; min-width:0;
+}
+.rc-word{
+  font-family:var(--font-disp); font-weight:400; font-size:26px; line-height:1.25;
+  color:var(--ink); margin-top:9px; word-break:keep-all; overflow-wrap:anywhere;
+}
+.rc-body{ margin-top:9px; display:grid; gap:7px; }
+.rc-body[hidden]{ display:none; }
+.rc-mean, .rc-ex{
+  padding:9px 11px; border-radius:14px; font-size:14.5px; line-height:1.6;
+  font-weight:600; color:var(--ink); word-break:keep-all; overflow-wrap:anywhere;
+}
+.rc-mean{ background:var(--mint-soft); }
+.rc-ex{ background:var(--sun-soft); }
+.rc-mean span, .rc-ex span{
+  display:inline-block; font-size:11px; font-weight:800; padding:1px 7px;
+  border-radius:999px; margin-right:6px; vertical-align:1.5px;
+}
+.rc-mean span{ background:var(--mint-deep); color:var(--mint-ink); }
+.rc-ex span{ background:#F6C85F; color:#4A3608; }
+.rc-actions{ display:flex; gap:7px; margin-top:11px; }
+.rc-actions button{
+  flex:1; min-width:0; min-height:46px; border-radius:14px;
+  display:inline-flex; align-items:center; justify-content:center; gap:5px;
+  font-size:13.5px; font-weight:800;
+  transition:transform .12s ease;
+}
+.btn-soft{ background:var(--cream); border:1.5px solid var(--line); color:var(--ink); }
+.btn-soft .ic{ width:16px; height:16px; }
+
+.empty{
+  margin-top:20px; padding:26px 18px 24px; text-align:center;
+  background:var(--paper); border:1.5px dashed var(--line); border-radius:26px;
+}
+.empty .ill{ width:116px; height:auto; display:block; margin:0 auto 6px; }
+.empty h2{ font-family:var(--font-disp); font-weight:400; font-size:22px; color:var(--ink); }
+.empty p{ margin:8px 0 16px; font-size:14px; line-height:1.6; font-weight:600; color:var(--sub); word-break:keep-all; }
+.empty .btn-primary{ padding:0 22px; }
+
+/* ---------- 확인 모달 ---------- */
+.modal{ position:fixed; inset:0; z-index:60; display:flex; align-items:center; justify-content:center; padding:20px; }
+.modal[hidden]{ display:none; }
+.modal-back{ position:absolute; inset:0; background:rgba(16,27,45,.5); animation:fadeIn .15s ease; }
+.modal-card{
+  position:relative; width:min(100%, 340px); background:var(--paper);
+  border-radius:26px; padding:22px 20px 18px; text-align:center;
+  box-shadow:0 18px 44px rgba(16,27,45,.28); animation:popIn .2s ease;
+}
+.modal-ic{
+  width:56px; height:56px; margin:0 auto 10px; border-radius:50%;
+  display:grid; place-items:center; background:var(--coral-soft); color:var(--coral);
+}
+.modal-ic .ic{ width:28px; height:28px; }
+.modal-card h2{ font-family:var(--font-disp); font-weight:400; font-size:22px; color:var(--ink); }
+.modal-card p{ margin:8px 0 16px; font-size:14px; line-height:1.6; font-weight:600; color:var(--sub); word-break:keep-all; }
+.modal-actions{ display:flex; gap:9px; }
+.modal-actions .btn-ghost{ flex:1; width:auto; min-height:48px; }
+.btn-danger{
+  flex:1.4; min-height:48px; padding:0 12px; border-radius:16px;
+  background:var(--coral); color:#fff; font-weight:800; font-size:14.5px;
+  transition:transform .12s ease;
+}
+.btn-danger:active{ transform:scale(.97); }
+@keyframes fadeIn{ from{ opacity:0; } to{ opacity:1; } }
+@keyframes popIn{ from{ opacity:0; transform:translateY(8px) scale(.97); } to{ opacity:1; transform:none; } }
+
+/* ---------- 하단 탭 ---------- */
+.tabbar{
+  position:fixed; left:50%; bottom:0; transform:translateX(-50%);
+  width:min(100%, 520px); z-index:20; display:flex; gap:6px;
+  padding:7px 14px calc(8px + env(safe-area-inset-bottom));
+  background:var(--paper); border-top:1.5px solid var(--line);
+  border-radius:22px 22px 0 0; box-shadow:0 -6px 20px rgba(30,53,87,.07);
+}
+.tabbar.hidden{ display:none; }
+.tab{
+  position:relative; flex:1; min-height:48px; border-radius:14px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px;
+  font-size:11.5px; font-weight:800; color:var(--sub);
+  transition:transform .12s ease, background .15s ease;
+}
+.tab .ic{ width:22px; height:22px; }
+.tab.active{ color:var(--tab-on); background:var(--tab-bg); }
+.badge{
+  position:absolute; top:2px; left:calc(50% + 6px); min-width:18px; height:18px;
+  padding:0 5px; border-radius:999px; background:var(--badge); color:#fff;
+  font-size:11px; font-weight:800; line-height:1; display:grid; place-items:center;
+}
+.badge[hidden]{ display:none; }
+
+@keyframes cardNext{ from{ opacity:.25; transform:translateY(10px); } to{ opacity:1; transform:none; } }
+@keyframes cardPrev{ from{ opacity:.25; transform:translateY(-6px); } to{ opacity:1; transform:none; } }
+@keyframes fbIn{ from{ opacity:0; transform:translateY(8px); } to{ opacity:1; transform:none; } }
+@keyframes stampLand{
+  0%{ transform:scale(1.9) rotate(-26deg); opacity:0; }
+  60%{ transform:scale(.92) rotate(-5deg); opacity:1; }
+  100%{ transform:scale(1) rotate(-8deg); opacity:1; }
+}
+
+/* ---------- 넓은 화면 (태블릿 · PC) ---------- */
+@media (min-width: 760px){
+  .view{ max-width:900px; padding:20px 24px calc(var(--tabbar-h) + 36px); }
+  .view.no-tabs{ padding-bottom:40px; }
+  .hero{ padding:26px 26px 22px; }
+  .hero-title{ font-size:40px; }
+  .hero-ring{ width:124px; height:124px; }
+  .hero-ring-in{ width:104px; height:104px; }
+  .hero-ring-in b{ font-size:33px; }
+  .today > .btn-primary{ max-width:320px; }
+  .parts{ grid-template-columns:1fr 1fr; gap:15px; }
+  .day-grid{ gap:9px; }
+  .day-tile{ min-height:62px; }
+  .day-head, .seg, .stage, .quiz, .result, .pager, .to-quiz{ max-width:640px; margin-left:auto; margin-right:auto; }
+  .seg{ margin-top:11px; }
+  .stage, .quiz{ margin-top:12px; }
+  .word-card{ min-height:430px; padding:24px 24px 20px; }
+  .note-head, .note-list{ max-width:900px; margin-left:auto; margin-right:24px; }
+  .note-list{ grid-template-columns:1fr 1fr; }
+  .note-head{ margin:0; padding-left:2px; }
+}
+
+@media (max-width: 360px){
+  .hero{ padding:18px 15px 16px; }
+  .hero-ring{ width:92px; height:92px; }
+  .hero-ring-in{ width:76px; height:76px; }
+  .hero-ring-in b{ font-size:24px; }
+  .hero-eyebrow{ font-size:10.5px; padding:4px 9px; }
+  .hero-title{ font-size:28px; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  *{ animation:none !important; transition:none !important; }
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.6l2.9 5.9 6.5.95-4.7 4.58 1.1 6.47L12 17.44 6.2 20.5l1.1-6.47L2.6 9.45l6.5-.95z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.6l5 5 10-11"/></symbol>
+    <symbol id="i-chev-l" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M14.5 5.5L8 12l6.5 6.5"/></symbol>
+    <symbol id="i-chev-r" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M9.5 5.5L16 12l-6.5 6.5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M4.5 12h14M13 6.5l5.5 5.5L13 17.5"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.3v13.4a1 1 0 0 0 1.5.86l11-6.7a1 1 0 0 0 0-1.72l-11-6.7A1 1 0 0 0 8 5.3z"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3.5 11.3L12 4l8.5 7.3V19a1.5 1.5 0 0 1-1.5 1.5h-4.6v-6.3H9.6v6.3H5A1.5 1.5 0 0 1 3.5 19z"/></symbol>
+    <symbol id="i-note" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 4h10.5L19 7.5V20H5zM8 10h8M8 14h8M8 18h5"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3.5 5.5c2.8-.8 5.6-.5 8.5 1 2.9-1.5 5.7-1.8 8.5-1V19c-2.8-.8-5.6-.5-8.5 1-2.9-1.5-5.7-1.8-8.5-1zM12 6.5V20"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M20 11.5a8 8 0 1 0-2.4 6.4M20 5.5v6h-6"/></symbol>
+  </defs>
+</svg>
+
+<main id="view" class="view" aria-live="off"></main>
+
+<nav id="tabbar" class="tabbar" aria-label="주요 화면">
+  <button class="tab" id="tab-home" data-act="go-home">
+    <svg class="ic" aria-hidden="true"><use href="#i-home"></use></svg>
+    <span>홈</span>
+  </button>
+  <button class="tab" id="tab-note" data-act="go-note">
+    <svg class="ic" aria-hidden="true"><use href="#i-note"></use></svg>
+    <span>오답 노트</span>
+    <span class="badge" id="note-badge" hidden>0</span>
+  </button>
+</nav>
+
+<div id="modal" class="modal" hidden>
+  <div class="modal-back" data-act="modal-cancel"></div>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-ic" aria-hidden="true"><svg class="ic"><use href="#i-refresh"></use></svg></div>
+    <h2 id="modal-title">처음부터 다시 풀까요?</h2>
+    <p>체크한 낱말, 퀴즈 점수, 오답 기록이<br>모두 지워지고 0%부터 다시 시작해요.</p>
+    <div class="modal-actions">
+      <button class="btn-ghost" data-act="modal-cancel">취소</button>
+      <button class="btn-danger" data-act="modal-ok">처음부터 다시 풀기</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  const DAYS = [{"day":1,"part":1,"theme":"놀람 · 아찔함","words":[{"w":"어안이 벙벙하다","m":"너무 놀라서 말이 나오지 않을 만큼 멍하다.","e":"전학 간 친구가 갑자기 우리 집 앞에 나타나서 어안이 벙벙했어.","tag":["비슷","멍하다"]},{"w":"소스라치다","m":"갑자기 놀라서 몸이 움찔 떨치다.","e":"어두운 복도에서 누가 툭 치자 소스라치게 놀랐어.","tag":["비슷","흠칫하다"]},{"w":"섬뜩하다","m":"갑자기 무섭고 괴이한 느낌이 들다.","e":"밤에 창밖에서 이상한 그림자가 보여서 섬뜩했어.","tag":["비슷","오싹하다"]},{"w":"오싹하다","m":"찬 기운이나 무서움으로 몸에 소름이 돋는 느낌이다.","e":"차가운 바람이 목덜미를 스치자 온몸이 오싹했어.","tag":["비슷","섬뜩하다"]},{"w":"아찔하다","m":"갑자기 어지럽거나 위험해 깜짝 놀라다.","e":"계단에서 발을 헛디딜 뻔해서 아찔했어.","tag":["비슷","아슬아슬하다"]}],"q":[{"k":"mc","s":"쉬는 시간, 교실 문이 벌컥 열리더니 작년에 이사 간 단짝이 서 있었어. 그 순간 우리는 모두 (        ).","o":["어안이 벙벙했다","허전했다","언짢았다","떨떠름했다"],"a":0,"b":"어안이 벙벙하다","wi":0},{"k":"mc","s":"높은 등산로 바위에서 발을 잘못 디뎌 굴러떨어질 뻔했다. 그 순간 눈앞이 하얗고 정말 (        ).","o":["떨떠름했다","흐뭇했다","허전했다","아찔했다"],"a":3,"b":"아찔하다","wi":4},{"k":"ox","s":"‘찬 기운이나 무서움으로 몸에 소름이 돋는 느낌’ → 오싹하다 (O/X)","a":0,"wi":3,"fx":-1}],"tip":"섬뜩하다는 무서운 느낌, 오싹하다는 찬 기운에 소름이 돋는 느낌이에요."},{"day":2,"part":1,"theme":"두려움 · 움츠러듦","words":[{"w":"위축되다","m":"기죽어 마음이나 몸이 움츠러들다.","e":"친구들 앞에서 실수한 뒤로 한동안 위축되었어.","tag":["비슷","기죽다"]},{"w":"쭈뼛거리다","m":"어색하고 두려워서 몸을 줄이며 머뭇거리다.","e":"선생님 앞에 서자 쭈뼛거리며 말을 꺼내지 못했어.","tag":["비슷","머뭇거리다"]},{"w":"떨떠름하다","m":"마음에 들지 않아 꺼림칙하고 개운하지 못하다.","e":"오랜만에 만난 옛 친구가 어른처럼 굴어서 떨떠름했어.","tag":["비슷","꺼림칙하다"]},{"w":"얼어붙다","m":"추위나 두려움 때문에 몸이나 마음이 굳어지다.","e":"선생님이 나를 지명하자 몸이 얼어붙어 아무 말도 못 했어.","tag":["비슷","굳어지다"]},{"w":"겁결에","m":"겁이 난 김에 정신을 차리지 못하고.","e":"불이 났다는 소리에 겁결에 신발도 신지 않고 뛰어나갔어.","tag":["비슷","정신없이"]}],"q":[{"k":"mc","s":"실수한 뒤 기죽어 마음과 몸이 움츠러드는 것을 뜻하는 낱말은?","o":["나태하다","우쭐하다","위축되다","나른하다"],"a":2,"b":"위축되다","wi":0},{"k":"mc","s":"낯선 사람들 앞에 선 아이가 몸을 줄이며 머뭇거리고 있다. 이 모습을 가리키는 낱말은?","o":["버티다","우쭐하다","쭈뼛거리다","나태하다"],"a":2,"b":"쭈뼛거리다","wi":1},{"k":"ox","s":"‘마음에 들지 않아 꺼림칙하고 개운하지 못하다’ → 떨떠름하다 (O/X)","a":0,"wi":2,"fx":2}],"tip":"위축되다는 기죽어 움츠러든 것, 쭈뼛거리다는 어색해 머뭇거리는 것이에요."},{"day":3,"part":1,"theme":"기쁨 · 시원함","words":[{"w":"흐뭇하다","m":"보기 좋고 만족스러워 기분이 좋다.","e":"동생이 상을 받는 모습을 보니 정말 흐뭇했어.","tag":["비슷","만족스럽다"]},{"w":"통쾌하다","m":"억울하거나 분했던 일이 풀려 시원하고 기쁘다.","e":"오랫동안 억울하게 지적받았던 오해가 풀리자 정말 통쾌했어.","tag":["비슷","시원하다"]},{"w":"후련하다","m":"걱정하거나 답답해하던 일이 잘 끝나 마음이 시원하다.","e":"대회 발표가 무사히 끝나고 나니 가슴이 후련해졌어.","tag":["비슷","개운하다"]},{"w":"들뜨다","m":"기대나 흥분으로 마음이 가볍게 떠 있다.","e":"소풍 전날이라 아이들은 하루 종일 들뜨는 기분이었어.","tag":["비슷","설레다"]},{"w":"흥겹다","m":"흥이 나고 즐겁다.","e":"장단에 맞춰 친구들과 흥겹게 노래를 불렀어.","tag":["비슷","신나다"]}],"q":[{"k":"mc","s":"동생이 받아 온 상장을 보시던 아버지의 얼굴이 정말 (        ).","o":["떨떠름했다","흐뭇했다","쓸쓸했다","허전했다"],"a":1,"b":"흐뭇하다","wi":0},{"k":"mc","s":"한 달 동안 공들인 무용 발표를 다 마치고 나자 그동안의 걱정이 사라져 마음이 (        ).","o":["나른했다","후련했다","쓸쓸했다","언짢았다"],"a":1,"b":"후련하다","wi":2},{"k":"ox","s":"‘기대나 흥분으로 마음이 가볍게 떠 있다’ → 흥겹다 (O/X)","a":1,"wi":4,"fx":3}],"tip":"통쾌하다는 억울함이 풀려 시원한 것, 후련하다는 걱정이 끝나 마음이 뻥 뚫린 것이에요."},{"day":4,"part":1,"theme":"슬픔 · 쓸쓸함","words":[{"w":"쓸쓸하다","m":"외롭고 고요해서 마음이 적막하고 슬프다.","e":"친구가 이사 간 뒤 놀이터가 쓸쓸해 보였어.","tag":["비슷","외롭다"]},{"w":"허전하다","m":"있어야 할 사람이나 물건이 없어 마음이 빈 듯하다.","e":"매일 보던 짝꿍이 전학 가니 옆자리가 허전해."},{"w":"서글프다","m":"슬프고도 서운하여 마음이 가라앉다.","e":"졸업식에서 친구들과 헤어지려니 서글펐어.","tag":["비슷","슬프다"]},{"w":"애틋하다","m":"정이 깊어 몹시 아끼고 그립다.","e":"멀리 떠난 가족을 생각하면 마음이 애틋해져.","tag":["비슷","그립다"]},{"w":"먹먹하다","m":"슬픔이나 감동으로 가슴이 꽉 막힌 듯하다.","e":"감동적인 영화를 보고 나서 가슴이 먹먹했어.","tag":["비슷","울컥하다"]}],"q":[{"k":"mc","s":"친구들이 모두 가고 텅 빈 교실에 혼자 남으니 괜히 마음이 (        ).","o":["흐뭇하다","들뜨다","쓸쓸하다","통쾌하다"],"a":2,"b":"쓸쓸하다","wi":0},{"k":"mc","s":"멀리 계신 할머니의 오래된 사진을 볼 때마다 정이 깊어 마음이 (        ).","o":["통쾌하다","애틋하다","흐뭇하다","들뜨다"],"a":1,"b":"애틋하다","wi":3},{"k":"ox","s":"‘슬픔이나 감동으로 가슴이 꽉 막힌 듯하다’ → 먹먹하다 (O/X)","a":0,"wi":4,"fx":4}],"tip":"쓸쓸하다는 적막하고 외로운 것, 허전하다는 빈자리 때문에 마음이 빈 듯한 것이에요."},{"day":5,"part":1,"theme":"언짢음 · 화남","words":[{"w":"언짢다","m":"마음에 들지 않아 기분이 나쁘다.","e":"친구가 내 물건을 늦게 돌려줘서 언짢았어.","tag":["비슷","섭섭하다"]},{"w":"약오르다","m":"화가 나고 분해서 속이 상하다.","e":"내가 만든 것을 친구가 더 칭찬받자 약오르는 마음에 속이 상했어.","tag":["비슷","분하다"]},{"w":"뾰로통하다","m":"못마땅해서 입을 삐죽이며 기분이 나빠 보이다.","e":"놀이에 못 끼워 줬다고 동생이 뾰로통해졌어.","tag":["비슷","삐치다"]},{"w":"불쾌하다","m":"기분이 좋지 않고 언짢다.","e":"버스에서 큰 소리로 떠드는 사람 때문에 불쾌했어.","tag":["반대","유쾌하다"]},{"w":"분개하다","m":"몹시 화가 나서 옳지 않다고 따지고 싶어 하다.","e":"시합에서 규칙을 어긴 것을 보고 모두 분개했어.","tag":["비슷","격분하다"]}],"q":[{"k":"mc","s":"영화를 보는 내내 뒷자리에서 떠들어서 정말 (        ).","o":["통쾌했다","불쾌했다","흐뭇했다","후련했다"],"a":1,"b":"불쾌하다","wi":3},{"k":"mc","s":"동생만 새 자전거를 선물로 받자 나는 정말 (        ).","o":["약올랐다","후련했다","들떴다","흐뭇했다"],"a":0,"b":"약오르다","wi":1},{"k":"ox","s":"‘못마땅해서 입을 삐죽이며 기분이 나빠 보이다’ → 언짢다 (O/X)","a":1,"wi":0,"fx":2}],"tip":"약오르다는 남이 더 나은 대우를 받아 분한 것, 언짢다는 기분이 상한 것이에요."},{"day":6,"part":1,"theme":"성실 · 꾸준함","words":[{"w":"성실하다","m":"하는 일에 거짓이나 게으름이 없이 정성스럽고 참되다.","e":"매일 아침 일기를 쓰는 성실한 습관이 생겼어.","tag":["비슷","부지런하다"]},{"w":"꾸준하다","m":"한결같이 부지런하고 끊이지 않다.","e":"줄넘기를 꾸준히 연습했더니 백 개를 넘겼어.","tag":["비슷","한결같다"]},{"w":"한결같다","m":"처음부터 끝까지 어느 한때도 변함이 없다.","e":"그 친구는 5년째 한결같이 나를 챙겨 줘.","tag":["비슷","변함없다"]},{"w":"묵묵하다","m":"말없이 조용하면서도 꼿꼿하게 자기 일을 해 나가다.","e":"아버지는 묵묵히 새벽마다 일하러 나가신다.","tag":["비슷","말없다"]},{"w":"착실하다","m":"하는 일이 빈틈없고 진실되다.","e":"착실하게 공부를 쌓은 덕분에 성적이 올랐어.","tag":["비슷","알차다"]}],"q":[{"k":"mc","s":"매일 아침 빠짐없이 일기를 쓰고 준비물도 스스로 챙기는 모습이 참 (        ).","o":["게으르다","나태하다","산만하다","성실하다"],"a":3,"b":"성실하다","wi":0},{"k":"mc","s":"‘한결같이 부지런하고 끊이지 않다’라는 뜻의 낱말은?","o":["게으르다","나태하다","꾸준하다","나른하다"],"a":2,"b":"꾸준하다","wi":1},{"k":"ox","s":"‘처음부터 끝까지 어느 한때도 변함이 없다’ → 한결같다 (O/X)","a":0,"wi":2,"fx":2}],"tip":"성실·착실하다는 정성 들여 하는 것, 꾸준하다는 끊이지 않고 계속하는 것이에요."},{"day":7,"part":1,"theme":"용기 · 대담함","words":[{"w":"용감하다","m":"겁이 없이 씩씩하고 굳세다.","e":"불이 난 집에 뛰어든 소방관이 정말 용감해 보였어.","tag":["비슷","씩씩하다"]},{"w":"대담하다","m":"겁이 없고 매우 활달하다.","e":"많은 사람 앞에서도 서슴지 않고 발표하는 대담한 아이였어.","tag":["비슷","거침없다"]},{"w":"과감하다","m":"결단력이 있고 망설임 없이 밀고 나가다.","e":"그는 과감하게 자신의 잘못을 인정했다.","tag":["비슷","결단력 있다"]},{"w":"당돌하다","m":"겁이 없이 웃어른 앞에서도 거침없이 굴다.","e":"선생님께 전화번호를 달라는 당돌한 부탁을 한 학생이 있었어.","tag":["비슷","거침없다"]},{"w":"패기","m":"젊고 기운이 넘쳐 앞으로 나아가려는 씩씩한 기상.","e":"신입생들의 패기가 교실을 가득 채웠어.","tag":["비슷","기상"]}],"q":[{"k":"mc","s":"깊은 강물에 빠진 아이를 뛰어들어 구해 낸 형은 정말 (        ).","o":["게을렀다","나른했다","나태했다","용감했다"],"a":3,"b":"용감하다","wi":0},{"k":"mc","s":"‘겁이 없이 웃어른 앞에서도 거침없이 굴다’라는 뜻의 낱말은?","o":["꾸준하다","당돌하다","묵묵하다","부지런하다"],"a":1,"b":"당돌하다","wi":3},{"k":"ox","s":"‘과감하다’는 마음에 들지 않아 기분이 나쁘다는 뜻이다 (O/X)","a":1,"wi":2,"fx":-1}],"tip":"용감하다는 위험 앞에서 겁없이 굳센 것, 대담하다는 큰일도 겁없이 해내는 것이에요."},{"day":8,"part":1,"theme":"옹졸 · 편협","words":[{"w":"옹졸하다","m":"생각이나 하는 짓이 좁고 너그럽지 못하다.","e":"작은 실수도 용서하지 않는 옹졸한 태도를 보였어.","tag":["비슷","좁다"]},{"w":"편협하다","m":"한쪽으로 치우쳐 너른 생각이 부족하다.","e":"편협한 생각을 버리니 친구를 더 넓게 이해하게 됐어.","tag":["비슷","치우치다"]},{"w":"무모하다","m":"앞뒤를 살피지 않고 함부로 덤비다.","e":"깊이도 모르는 바다에 그냥 들어가는 것은 무모한 행동이야.","tag":["비슷","함부로"]},{"w":"뻣뻣하다","m":"태도나 성질이 딱딱하고 굳어 융통성이 없다.","e":"그는 사과해야 할 때도 뻣뻣하게 굴었어.","tag":["비슷","딱딱하다"]},{"w":"고루하다","m":"생각이나 풍속이 오래되어 시대에 뒤떨어지다.","e":"‘여자는 집에 있어야 한다’는 고루한 생각은 옳지 않아.","tag":["비슷","낡다"]}],"q":[{"k":"mc","s":"‘앞뒤를 살피지 않고 함부로 덤비다’라는 뜻의 낱말은?","o":["세심하다","무모하다","꾸준하다","신중하다"],"a":1,"b":"무모하다","wi":2},{"k":"mc","s":"친구의 사소한 잘못을 오래 미워하며 좀처럼 풀어 주지 않는 모습이 참 (        ).","o":["온화하다","너그럽다","자상하다","옹졸하다"],"a":3,"b":"옹졸하다","wi":0},{"k":"ox","s":"‘고루하다’는 생각이 새롭고 앞서 간다는 뜻이다 (O/X)","a":1,"wi":4,"fx":-1}],"tip":"옹졸하다는 너그럽지 못한 것, 편협하다는 한쪽으로 치우쳐 생각이 좁은 것이에요."},{"day":9,"part":1,"theme":"나태 · 무기력","words":[{"w":"나태하다","m":"해야 할 일을 하지 않고 게을러 편하다.","e":"주말 내내 나태하게 누워만 있어서 후회했어.","tag":["반대","근면하다"]},{"w":"무기력하다","m":"아무 의욕이 없고 기운이 없다.","e":"잠을 푹 못 잤더니 하루 종일 무기력했어.","tag":["비슷","힘없다"]},{"w":"나른하다","m":"몸이 노곤하고 축 처지다.","e":"봄 햇살을 받으니 몸이 나른해졌어.","tag":["비슷","노곤하다"]},{"w":"게으르다","m":"해야 할 일을 미루고 몸을 움직이지 않다.","e":"숙제를 미루는 게으른 버릇을 고치고 싶어.","tag":["비슷","나태하다"]},{"w":"늘어지다","m":"몸이나 하던 일이 느슨하게 처지다.","e":"긴장이 풀리자 발걸음이 늘어졌어.","tag":["비슷","처지다"]}],"q":[{"k":"mc","s":"잠을 푹 자고도 아침마다 축 처지고 기운이 없어서 하루 종일 (        ).","o":["무기력하다","꾸준하다","당당하다","성실하다"],"a":0,"b":"무기력하다","wi":1},{"k":"mc","s":"‘해야 할 일을 미루고 몸을 움직이지 않다’라는 뜻의 낱말은?","o":["게으르다","꾸준하다","성실하다","착실하다"],"a":0,"b":"게으르다","wi":3},{"k":"ox","s":"‘몸이 노곤하고 축 처지다’ → 나른하다 (O/X)","a":0,"wi":2,"fx":2}],"tip":"나태하다는 해야 할 일을 안 하는 태도, 무기력하다는 의욕 없이 기운이 빠진 상태예요."},{"day":10,"part":1,"theme":"온화 · 너그러움","words":[{"w":"온화하다","m":"성격이나 태도, 날씨가 따뜻하고 부드럽다.","e":"할머니는 언제나 온화한 미소로 나를 반겨 주셔.","tag":["비슷","따뜻하다"]},{"w":"너그럽다","m":"마음이 넓어 남의 잘못을 탓하지 않고 이해해 주다.","e":"선생님은 작은 실수는 너그럽게 넘겨 주셨어.","tag":["비슷","관대하다"]},{"w":"온순하다","m":"성질이 부드럽고 얌전하다.","e":"그 강아지는 온순해서 아이들과도 잘 놀아.","tag":["반대","사납다"]},{"w":"자상하다","m":"세심하게 잘 돌보아 주다.","e":"자상한 선생님은 내가 아플 때마다 약을 챙겨 주셨어.","tag":["비슷","다정하다"]},{"w":"상냥하다","m":"사람을 대하는 태도가 친절하고 다정하다.","e":"가게 아주머니가 상냥하게 길을 가르쳐 주셨어.","tag":["비슷","친절하다"]}],"q":[{"k":"mc","s":"아이들을 향한 선생님의 말투가 늘 다정하고 부드러워서 참 (        ).","o":["무기력하다","나태하다","온화하다","냉정하다"],"a":2,"b":"온화하다","wi":0},{"k":"mc","s":"‘마음이 넓어 남의 잘못을 탓하지 않고 이해해 주다’라는 뜻의 낱말은?","o":["너그럽다","무모하다","고루하다","옹졸하다"],"a":0,"b":"너그럽다","wi":1},{"k":"ox","s":"‘온순하다’는 마음이 넓어 남의 잘못을 너그럽게 이해한다는 뜻이다 (O/X)","a":1,"wi":2,"fx":-1}],"tip":"온화하다는 따뜻하고 부드러운 기색, 온순하다는 성질이 얌전하고 순한 것이에요."},{"day":11,"part":1,"theme":"냉정 · 퉁명스러움","words":[{"w":"냉정하다","m":"감정에 치우치지 않고 차갑고 침착하다.","e":"점수를 매길 때는 냉정하게 따져야 해.","tag":["비슷","차갑다"]},{"w":"냉담하다","m":"성의나 관심이 없이 차갑다.","e":"내가 말을 걸어도 냉담하게 돌아서는 친구 때문에 속상했어.","tag":["비슷","무관심"]},{"w":"퉁명스럽다","m":"마음에 들지 않아 말투가 툭툭 끊기고 무뚝뚝하다.","e":"잠이 덜 깨서인지 엄마가 퉁명스럽게 대답하셨어.","tag":["비슷","무뚝뚝하다"]},{"w":"매몰차다","m":"인정이 없고 매정하다.","e":"도와 달라는 부탁을 매몰차게 거절하는 것은 예의가 아니다.","tag":["비슷","매정하다"]},{"w":"싸늘하다","m":"기운이나 분위기가 차갑다.","e":"경기가 끝난 뒤 교실 분위기가 싸늘해졌어.","tag":["비슷","차갑다"]}],"q":[{"k":"mc","s":"친구가 도와 달라고 하는데도 인정도 없이 딱 잘라 거절하는 태도가 정말 (        ).","o":["너그럽다","매몰차다","자상하다","상냥하다"],"a":1,"b":"매몰차다","wi":3},{"k":"mc","s":"‘성의나 관심이 없이 차갑다’라는 뜻의 낱말은?","o":["온순하다","상냥하다","온화하다","냉담하다"],"a":3,"b":"냉담하다","wi":1},{"k":"ox","s":"‘기운이나 분위기가 차갑다’ → 싸늘하다 (O/X)","a":0,"wi":4,"fx":4}],"tip":"냉정하다는 감정을 빼고 차분히 판단하는 것, 냉담하다는 관심과 성의가 없는 것이에요."},{"day":12,"part":1,"theme":"명랑 · 쾌활","words":[{"w":"명랑하다","m":"마음이 밝고 즐거워 기운이 넘치다.","e":"명랑한 노래를 부르며 등교했어.","tag":["반대","우울하다"]},{"w":"쾌활하다","m":"성격이 밝고 시원시원하다.","e":"쾌활하게 웃는 친구를 보면 나도 기분이 좋아져.","tag":["비슷","시원시원하다"]},{"w":"발랄하다","m":"생기가 있고 활달하다.","e":"무대 위에서 발랄하게 춤을 추는 모습이 인상적이었어.","tag":["비슷","활달하다"]},{"w":"활발하다","m":"활동이 힘차고 기운이 넘치다.","e":"동아리 활동이 활발해서 매주 모인다.","tag":["비슷","기운차다"]},{"w":"유쾌하다","m":"기분이 좋고 즐겁다.","e":"유쾌한 농담에 교실이 웃음으로 가득 찼어.","tag":["반대","불쾌하다"]}],"q":[{"k":"mc","s":"새로 전학 온 친구는 늘 밝게 웃고 말도 시원시원해서 참 (        ).","o":["냉정하다","뻣뻣하다","쾌활하다","싸늘하다"],"a":2,"b":"쾌활하다","wi":1},{"k":"mc","s":"‘활동이 힘차고 기운이 넘치다’라는 뜻의 낱말은?","o":["활발하다","나른하다","나태하다","무기력하다"],"a":0,"b":"활발하다","wi":3},{"k":"ox","s":"‘기분이 좋고 즐겁다’ → 유쾌하다 (O/X)","a":0,"wi":4,"fx":4}],"tip":"명랑·쾌활하다는 밝고 즐거운 것, 발랄하다는 생기가 활짝 넘치는 것이에요."},{"day":13,"part":1,"theme":"신중 · 세심","words":[{"w":"신중하다","m":"생각이 깊고 함부로 행동하지 않다.","e":"무엇을 살지 신중하게 고민하고 결정했어.","tag":["비슷","조심스럽다"]},{"w":"세심하다","m":"작은 것까지 마음과 눈길을 잘 쏟다.","e":"세심한 언니는 내 기분이 안 좋은 것도 금방 알아챘어.","tag":["비슷","꼼꼼하다"]},{"w":"치밀하다","m":"빈틈이 없이 꼼꼼하고 자세하다.","e":"치밀한 계획을 세워서 여행이 즐거웠어.","tag":["비슷","빈틈없다"]},{"w":"사려 깊다","m":"깊이 생각하고 남을 헤아리는 마음이 있다.","e":"사려 깊은 말 한마디가 친구를 웃게 했어.","tag":["비슷","생각 깊다"]},{"w":"조심성","m":"잘못이 없도록 마음을 쓰는 성질.","e":"조심성이 많은 동생은 길을 건널 때 좌우를 꼭 살펴.","tag":["비슷","신중함"]}],"q":[{"k":"mc","s":"친구의 작은 기분 변화까지 눈치채고 챙겨 주는 모습이 참 (        ).","o":["무모하다","냉담하다","세심하다","싸늘하다"],"a":2,"b":"세심하다","wi":1},{"k":"mc","s":"‘빈틈이 없이 꼼꼼하고 자세하다’라는 뜻의 낱말은?","o":["치밀하다","게으르다","무기력하다","나태하다"],"a":0,"b":"치밀하다","wi":2},{"k":"ox","s":"‘신중하다’는 앞뒤를 살피지 않고 함부로 덤비는 것을 뜻한다 (O/X)","a":1,"wi":0,"fx":-1}],"tip":"신중하다는 결정 전에 깊이 생각함, 치밀하다는 계획에 빈틈이 없는 것이에요."},{"day":14,"part":1,"theme":"솔직 · 떳떳함","words":[{"w":"솔직하다","m":"거짓없이 생각이나 느낌을 숨기지 않다.","e":"솔직하게 내 잘못을 이야기했더니 오히려 칭찬을 들었어.","tag":["비슷","거짓없다"]},{"w":"정직하다","m":"거짓이 없고 바르다.","e":"길에서 주운 지갑을 그대로 맡긴 정직한 학생이었다.","tag":["비슷","바르다"]},{"w":"꾸밈없다","m":"모습이나 말이 있는 그대로여서 거짓이 없다.","e":"꾸밈없는 이야기라서 더 믿음이 갔다.","tag":["비슷","수수하다"]},{"w":"소탈하다","m":"얽매이지 않고 매우 수수하고 털털하다.","e":"큰 상을 받고도 소탈하게 웃기만 하는 선배였다.","tag":["비슷","털털하다"]},{"w":"떳떳하다","m":"잘못한 것이 없어 당당하고 부끄럼이 없다.","e":"거짓말을 하지 않으니 어디서든 떳떳해.","tag":["비슷","당당하다"]}],"q":[{"k":"mc","s":"길에서 주운 용돈을 몰래 갖지 않고 그대로 돌려주는 모습이 참 (        ).","o":["정직하다","뻣뻣하다","냉정하다","무모하다"],"a":0,"b":"정직하다","wi":1},{"k":"mc","s":"‘얽매이지 않고 매우 수수하고 털털하다’라는 뜻의 낱말은?","o":["옹졸하다","고루하다","소탈하다","나태하다"],"a":2,"b":"소탈하다","wi":3},{"k":"ox","s":"‘거짓없이 생각이나 느낌을 숨기지 않다’ → 솔직하다 (O/X)","a":0,"wi":0,"fx":0}],"tip":"정직하다는 거짓없이 바른 것, 솔직하다는 속마음을 있는 그대로 드러내는 것이에요."},{"day":15,"part":1,"theme":"자랑스러움 · 자신감","words":[{"w":"자랑스럽다","m":"남에게 내세울 만큼 훌륭하다고 여겨 기쁘다.","e":"내가 만든 로봇이 상을 받아서 자랑스러웠어.","tag":["비슷","뿌듯하다"]},{"w":"자신감","m":"어떤 일을 스스로 해낼 수 있다는 믿음.","e":"많이 연습하니 발표할 때 자신감이 생겼어.","tag":["반대","열등감"]},{"w":"우쭐하다","m":"잘난 척하며 어깨가 올라가다.","e":"칭찬을 많이 들은 동생이 우쭐해서 어깨를 펴고 다녔어.","tag":["비슷","자만하다"]},{"w":"당당하다","m":"자신이 있어 굽히지 않고 떳떳하다.","e":"당당하게 자기 의견을 말하는 것이 중요해.","tag":["비슷","떳떳하다"]},{"w":"자신만만","m":"되어 가는 일이나 앞으로 할 일에 틀림없이 자신이 있다.","e":"풀이를 완벽히 외운 민지는 시험을 앞두고 자신만만했어.","tag":["비슷","자신 있다"]}],"q":[{"k":"mc","s":"대회에서 상을 탄 내 작품을 보신 어머니는 정말 (        ).","o":["떨떠름했다","쓸쓸했다","자랑스러웠다","허전했다"],"a":2,"b":"자랑스럽다","wi":0},{"k":"mc","s":"‘어떤 일을 스스로 해낼 수 있다는 믿음’을 뜻하는 낱말은?","o":["자신감","나태하다","무기력하다","패기"],"a":0,"b":"자신감","wi":1},{"k":"ox","s":"‘자신만만’은 아무 의욕이 없고 기운이 없다는 뜻이다 (O/X)","a":1,"wi":4,"fx":-1}],"tip":"자신감은 해낼 수 있다는 믿음, 자신만만은 틀림없이 잘될 거라 여기는 태도예요."},{"day":16,"part":2,"theme":"어울림 · 화합","words":[{"w":"어울리다","m":"여러 사람이 함께 사귀거나 짝이 잘 맞다.","e":"새 친구와는 금방 어울려서 같이 급식을 먹었어.","tag":["비슷","사귀다"]},{"w":"화합하다","m":"서로 마음이 맞고 사이좋게 하나가 되다.","e":"반 전체가 화합해서 운동회에서 좋은 성적을 냈어.","tag":["비슷","사이좋다"]},{"w":"단결하다","m":"여러 사람이 한마음으로 뭉치다.","e":"위기가 닥쳤을 때 우리는 더 단결했다.","tag":["비슷","뭉치다"]},{"w":"협조하다","m":"서로 도와 일을 함께 해 나가다.","e":"물건을 옮길 때 친구들이 협조해 줘서 금방 끝났어.","tag":["비슷","도와주다"]},{"w":"발맞추다","m":"여럿이 같은 속도와 방향으로 함께 움직이다.","e":"친구들과 발맞추어 계단을 내려갔어.","tag":["비슷","나란히"]}],"q":[{"k":"mc","s":"‘여러 사람이 함께 사귀거나 짝이 잘 맞다’라는 뜻의 낱말은?","o":["버티다","꾸짖다","정진하다","어울리다"],"a":3,"b":"어울리다","wi":0},{"k":"mc","s":"여럿이 같은 속도와 방향으로 함께 움직이는 것을 뜻하는 낱말은?","o":["힘쓰다","발맞추다","버티다","꾸짖다"],"a":1,"b":"발맞추다","wi":4},{"k":"ox","s":"‘협조하다’는 앞장서서 함께 가게 이끈다는 뜻이다 (O/X)","a":1,"wi":3,"fx":-1}],"tip":"어울리다는 사귐이 잘 맞는 것, 화합하다는 마음이 맞아 사이좋게 되는 것이에요."},{"day":17,"part":2,"theme":"이끄는 행동","words":[{"w":"이끌다","m":"앞장서서 함께 가게 하다.","e":"선생님이 우리를 도서관으로 이끌어 주셨어.","tag":["비슷","데리다"]},{"w":"인도하다","m":"길을 비켜 주거나 함께 가며 안내하다.","e":"경찰관이 어르신을 횡단보도로 인도해 드렸어.","tag":["비슷","안내하다"]},{"w":"선도하다","m":"앞장서서 이끌고 나가다.","e":"우리 학교는 재활용 실천을 선도하는 학교로 뽑혔어.","tag":["비슷","앞장서다"]},{"w":"거느리다","m":"여럿을 통솔하며 데리고 다니다.","e":"선생님은 30명의 학생을 거느리고 수학여행을 가셨어.","tag":["비슷","통솔하다"]},{"w":"본보이다","m":"본이 되는 모범을 보이다.","e":"선배가 먼저 양보하는 것을 본보이니 동생들도 따라 했어.","tag":["비슷","모범을 보이다"]}],"q":[{"k":"mc","s":"‘여럿을 통솔하며 데리고 다니다’라는 뜻의 낱말은?","o":["꾸짖다","버티다","힘쓰다","거느리다"],"a":3,"b":"거느리다","wi":3},{"k":"mc","s":"할머니께서 어두운 길을 건널 수 있도록 손을 잡고 함께 걸으며 길을 안내해 드렸다. 이처럼 ‘함께 가며 길을 안내하다’라는 뜻의 낱말은?","o":["꾸짖다","인도하다","맞서다","정진하다"],"a":1,"b":"인도하다","wi":1},{"k":"ox","s":"‘앞장서서 이끌고 나가다’ → 선도하다 (O/X)","a":0,"wi":2,"fx":2}],"tip":"이끌다는 앞장서 함께 가게 함, 인도하다는 길을 안내해 함께 가는 것이에요."},{"day":18,"part":2,"theme":"노력 · 애씀","words":[{"w":"애쓰다","m":"무엇을 이루려고 마음을 쏟고 힘쓰다.","e":"동생이 말을 잘 듣게 하려고 엄마가 하루 종일 애쓰는 모습을 보았어.","tag":["비슷","노력하다"]},{"w":"힘쓰다","m":"힘을 들여 열심히 하다.","e":"공부에 힘쓰고 노력한 결과로 상을 받았어.","tag":["비슷","열심히 하다"]},{"w":"매진하다","m":"한 가지 일에 온 힘을 다해 나아가다.","e":"선수들은 결승전을 앞두고 훈련에 매진했어.","tag":["비슷","몰두하다"]},{"w":"정진하다","m":"정신을 가다듬어 꾸준히 나아가다.","e":"글씨를 더 바르게 쓰려고 매일 정진하고 있어.","tag":["비슷","꾸준하다"]},{"w":"안간힘","m":"힘을 쥐어짜고 애를 씀.","e":"무거운 짐을 들려고 안간힘을 썼어.","tag":["비슷","있는 힘"]}],"q":[{"k":"mc","s":"‘한 가지 일에 온 힘을 다해 나아가다’라는 뜻의 낱말은?","o":["매진하다","꾸짖다","버티다","이끌다"],"a":0,"b":"매진하다","wi":2},{"k":"mc","s":"‘힘을 쥐어짜고 애를 씀’을 뜻하는 낱말은?","o":["안간힘","거느리다","본보이다","인도하다"],"a":0,"b":"안간힘","wi":4},{"k":"ox","s":"‘애쓰다’는 아무 일도 하지 않고 편히 쉰다는 뜻이다 (O/X)","a":1,"wi":0,"fx":-1}],"tip":"매진하다는 한 가지 일에 온 힘을 다함, 정진하다는 꾸준히 나아감이에요."},{"day":19,"part":2,"theme":"도전 · 맞섬","words":[{"w":"도전하다","m":"어려운 일에 처음으로 용기를 내어 덤비다.","e":"나는 이번 달리기 대회에 처음으로 도전했어.","tag":["비슷","덤비다"]},{"w":"극복하다","m":"어려움이나 나쁜 조건을 이겨 냄.","e":"무서운 마음을 극복하고 발표를 끝냈어.","tag":["비슷","이겨내다"]},{"w":"이겨내다","m":"어려움이나 고통을 참고 견디어 내다.","e":"감기 몸살도 이겨내고 시합에 나갔어.","tag":["비슷","견디다"]},{"w":"맞서다","m":"상대에게 굽히지 않고 견디어 버티다.","e":"어려운 상대에게 맞서 끝까지 시합을 펼쳤어.","tag":["비슷","겨루다"]},{"w":"버티다","m":"힘든 일을 굽히지 않고 견디어 내다.","e":"추운 겨울을 버티고 봄이 왔어.","tag":["비슷","견디다"]}],"q":[{"k":"mc","s":"‘어려움이나 나쁜 조건을 이겨 냄’을 뜻하는 낱말은?","o":["거느리다","극복하다","꾸짖다","선도하다"],"a":1,"b":"극복하다","wi":1},{"k":"mc","s":"‘어려움이나 고통을 참고 견디어 내다’라는 뜻의 낱말은?","o":["이끌다","본보이다","이겨내다","꾸짖다"],"a":2,"b":"이겨내다","wi":2},{"k":"ox","s":"‘어려운 일에 처음으로 용기를 내어 덤비다’ → 도전하다 (O/X)","a":0,"wi":0,"fx":0}],"tip":"극복하다는 나쁜 조건을 이겨 냄, 맞서다는 상대에게 굽히지 않고 버티는 것이에요."},{"day":20,"part":2,"theme":"꾸짖음 · 타이름","words":[{"w":"꾸짖다","m":"잘못을 고치도록 소리쳐 나무라다.","e":"선생님은 수업을 방해한 친구를 엄하게 꾸짖으셨어.","tag":["비슷","나무라다"]},{"w":"야단치다","m":"잘못한 것을 크게 소리 내어 꾸짖다.","e":"늦게 돌아온 동생을 엄마가 야단치셨어.","tag":["비슷","꾸짖다"]},{"w":"질책하다","m":"잘못을 꼬집어 나무라다.","e":"경기 준비를 게을리한 것을 지도 선생님이 질책하셨어.","tag":["비슷","나무라다"]},{"w":"훈계하다","m":"잘못을 깨닫도록 타일러 가르치다.","e":"할아버지는 음식을 함부로 버리지 말라고 훈계하셨어.","tag":["비슷","타이르다"]},{"w":"일깨우다","m":"깨우치게 하여 알게 하다.","e":"그 책은 나에게 환경의 소중함을 일깨워 주었어.","tag":["비슷","깨우치다"]}],"q":[{"k":"mc","s":"‘잘못을 깨닫도록 타일러 가르치다’라는 뜻의 낱말은?","o":["이끌다","훈계하다","거느리다","본보이다"],"a":1,"b":"훈계하다","wi":3},{"k":"mc","s":"‘깨우치게 하여 알게 하다’라는 뜻의 낱말은?","o":["이끌다","거느리다","일깨우다","인도하다"],"a":2,"b":"일깨우다","wi":4},{"k":"ox","s":"‘일깨우다’는 잘못을 크게 소리 내어 꾸짖는다는 뜻이다 (O/X)","a":1,"wi":4,"fx":-1}],"tip":"꾸짖다·질책하다는 잘못을 나무라는 것, 훈계하다는 깨닫도록 타일러 가르치는 것이에요."},{"day":21,"part":2,"theme":"칭찬 · 격려","words":[{"w":"격려하다","m":"힘을 내도록 용기를 주다.","e":"선생님은 떨고 있는 나를 격려해 주셨어.","tag":["비슷","용기를 주다"]},{"w":"북돋우다","m":"기운이나 자신감이 더 나게 해 주다.","e":"친구들의 박수가 나를 북돋워 주었어.","tag":["비슷","힘을 주다"]},{"w":"치하하다","m":"이루어 낸 일을 축하하며 칭찬하다.","e":"우승한 팀을 치하하는 박수가 쏟아졌어.","tag":["비슷","축하하다"]},{"w":"기리다","m":"훌륭한 업적이나 인물을 높이 칭찬하다.","e":"우리는 마라톤을 완주한 친구의 노력을 기리며 박수를 보냈어.","tag":["비슷","높이 칭찬하다"]},{"w":"칭송하다","m":"매우 높이 칭찬하다.","e":"마을 사람들은 아이를 구한 소방관을 널리 칭송했어.","tag":["비슷","칭찬하다"]}],"q":[{"k":"mc","s":"‘힘을 내도록 용기를 주다’라는 뜻의 낱말은?","o":["질책하다","야단치다","꾸짖다","격려하다"],"a":3,"b":"격려하다","wi":0},{"k":"mc","s":"‘이루어 낸 일을 축하하며 칭찬하다’라는 뜻의 낱말은?","o":["버티다","치하하다","꾸짖다","거느리다"],"a":1,"b":"치하하다","wi":2},{"k":"ox","s":"‘기운이나 자신감이 더 나게 해 주다’ → 북돋우다 (O/X)","a":0,"wi":1,"fx":1}],"tip":"격려·북돋우다는 용기를 주는 것, 치하하다는 이룬 일을 축하하며 칭찬하는 것이에요."},{"day":22,"part":2,"theme":"설득 · 표현","words":[{"w":"설득하다","m":"상대가 납득하게 하여 그렇게 하도록 이끌다.","e":"자료를 보여 주며 오늘 모여야 한다고 친구를 설득했어.","tag":["비슷","납득시키다"]},{"w":"호소하다","m":"사정을 이야기하여 이해해 달라고 간청하다.","e":"아이들은 놀이터를 지켜 달라고 호소했어.","tag":["비슷","간청하다"]},{"w":"피력하다","m":"생각이나 의견을 분명하게 드러내어 말하다.","e":"학급 토론에서 자신의 의견을 솔직히 피력했어.","tag":["비슷","드러내다"]},{"w":"논박하다","m":"남의 주장에서 잘못된 점을 따져 반대 의견을 내세우다.","e":"토론에서 그는 상대의 의견을 논박하며 근거를 들었다.","tag":["비슷","반박하다"]},{"w":"강조하다","m":"특히 중요하게 여겨 힘주어 말하다.","e":"선생님은 안전을 강조하셨다.","tag":["비슷","힘주다"]}],"q":[{"k":"mc","s":"‘사정을 이야기하여 이해해 달라고 간청하다’라는 뜻의 낱말은?","o":["호소하다","버티다","꾸짖다","거느리다"],"a":0,"b":"호소하다","wi":1},{"k":"mc","s":"토론에서 상대의 주장에 잘못된 점을 따져 반대 의견을 내세웠다. 이를 뜻하는 낱말은?","o":["치하하다","북돋우다","격려하다","논박하다"],"a":3,"b":"논박하다","wi":3},{"k":"ox","s":"‘강조하다’는 생각이나 의견을 숨기고 말하지 않는다는 뜻이다 (O/X)","a":1,"wi":4,"fx":-1}],"tip":"피력하다는 의견을 분명히 말함, 논박하다는 상대 주장의 잘못을 따짐이에요."},{"day":23,"part":2,"theme":"약속 · 맹세","words":[{"w":"서약하다","m":"옳게 지키기로 엄숙하게 약속하다.","e":"선서를 하며 규칙을 지키겠다고 서약했어.","tag":["비슷","선서하다"]},{"w":"맹세하다","m":"어김없이 지키기로 굳게 다짐하다.","e":"절대 늦지 않겠다고 맹세했어.","tag":["비슷","다짐하다"]},{"w":"확약하다","m":"미리 확실하게 약속하다.","e":"다음 주까지 꼭 보내 주겠다고 확약했어.","tag":["비슷","약속하다"]},{"w":"보증하다","m":"틀림없다거나 잘될 것이라고 믿게 해 주다.","e":"그 가게는 품질을 보증하는 표를 붙여 놓았다.","tag":["비슷","책임지다"]},{"w":"증언하다","m":"자신이 본 사실을 그대로 말하다.","e":"목격한 일을 경찰관에게 증언했어.","tag":["비슷","밝히다"]}],"q":[{"k":"mc","s":"‘옳게 지키기로 엄숙하게 약속하다’라는 뜻의 낱말은?","o":["이끌다","꾸짖다","서약하다","버티다"],"a":2,"b":"서약하다","wi":0},{"k":"mc","s":"‘자신이 본 사실을 그대로 말하다’라는 뜻의 낱말은?","o":["설득하다","호소하다","강조하다","증언하다"],"a":3,"b":"증언하다","wi":4},{"k":"ox","s":"‘맹세하다’는 본 것이나 겪은 일을 그대로 말한다는 뜻이다 (O/X)","a":1,"wi":1,"fx":-1}],"tip":"서약은 엄숙한 약속, 맹세는 굳게 다짐, 확약은 확실히 약속하는 것이에요."},{"day":24,"part":2,"theme":"탐구 · 파고들기","words":[{"w":"탐구하다","m":"알아내려고 깊이 생각하고 조사하다.","e":"우리는 식물이 자라는 조건을 탐구했어.","tag":["비슷","연구하다"]},{"w":"탐색하다","m":"어디에 있는지 찾으려고 이리저리 살피다.","e":"지도에서 보물이 숨겨진 곳을 탐색했어.","tag":["비슷","찾아보다"]},{"w":"관측하다","m":"기계나 눈으로 세밀하게 살펴보고 알아보다.","e":"천문대에서 망원경으로 달을 관측했어.","tag":["비슷","살펴보다"]},{"w":"규명하다","m":"사실이나 원인을 밝혀내다.","e":"사고의 원인을 규명하는 조사가 시작됐어.","tag":["비슷","밝혀내다"]},{"w":"파헤치다","m":"겉으로 드러나지 않은 속까지 깊이 알아내다.","e":"신문 기자는 그 사건의 진실을 파헤쳤어.","tag":["비슷","캐내다"]}],"q":[{"k":"mc","s":"‘기계나 눈으로 세밀하게 살펴보고 알아보다’라는 뜻의 낱말은?","o":["관측하다","버티다","거느리다","꾸짖다"],"a":0,"b":"관측하다","wi":2},{"k":"mc","s":"‘겉으로 드러나지 않은 속까지 깊이 알아내다’라는 뜻의 낱말은?","o":["파헤치다","호소하다","설득하다","격려하다"],"a":0,"b":"파헤치다","wi":4},{"k":"ox","s":"‘사실이나 원인을 밝혀내다’ → 규명하다 (O/X)","a":0,"wi":3,"fx":3}],"tip":"탐구하다는 깊이 생각하고 조사함, 탐색하다는 이리저리 살펴 찾는 것이에요."},{"day":25,"part":2,"theme":"견줌 · 가름","words":[{"w":"견주다","m":"둘이 비슷한지 서로 대어 보다.","e":"내 키를 작년 키와 견주어 보니 3센티미터 컸어.","tag":["비슷","비교하다"]},{"w":"구분하다","m":"여럿을 종류나 기준에 따라 나누다.","e":"색깔별로 구분해서 상자에 넣었어.","tag":["비슷","나누다"]},{"w":"따지다","m":"옳고 그름을 조리 있게 살펴보다.","e":"그 문제를 끝까지 따지고 들어가니 답이 나왔어.","tag":["비슷","살피다"]},{"w":"짚다","m":"손가락으로 가리키거나 어떤 부분을 콕 집어 말하다.","e":"선생님은 내 글에서 잘못된 부분을 짚어 주셨어.","tag":["비슷","집어내다"]},{"w":"가리다","m":"여럿 가운데서 하나를 골라내다.","e":"보기 중에서 맞는 답을 가리세요.","tag":["비슷","골라내다"]}],"q":[{"k":"mc","s":"‘둘이 비슷한지 서로 대어 보다’라는 뜻의 낱말은?","o":["정진하다","견주다","꾸짖다","버티다"],"a":1,"b":"견주다","wi":0},{"k":"mc","s":"‘옳고 그름을 조리 있게 살펴보다’라는 뜻의 낱말은?","o":["따지다","격려하다","치하하다","북돋우다"],"a":0,"b":"따지다","wi":2},{"k":"ox","s":"‘여럿 가운데서 하나를 골라내다’ → 가리다 (O/X)","a":0,"wi":4,"fx":4}],"tip":"견주다는 둘을 대어 봄, 구분하다는 여럿을 종류대로 나누는 것이에요."},{"day":26,"part":2,"theme":"시작 · 끝맺음","words":[{"w":"착수하다","m":"어떤 일에 손을 대어 시작하다.","e":"월요일부터 환경 정리 활동에 착수했어.","tag":["비슷","시작하다"]},{"w":"비롯하다","m":"어떤 일이 처음으로 시작되다.","e":"그 문제는 작은 오해로 비롯되었다.","tag":["비슷","시작되다"]},{"w":"종결하다","m":"일을 끝맺다.","e":"모둠 토의를 종결하고 결과를 발표했어.","tag":["비슷","끝맺다"]},{"w":"그치다","m":"계속되던 것이 멈추다.","e":"소나기가 그치자 무지개가 떴어.","tag":["비슷","멈추다"]},{"w":"마치다","m":"어떤 일을 끝내다.","e":"숙제를 다 마치고 나서 잠깐 쉬었어.","tag":["비슷","끝내다"]}],"q":[{"k":"mc","s":"‘어떤 일에 손을 대어 시작하다’라는 뜻의 낱말은?","o":["버티다","착수하다","이끌다","꾸짖다"],"a":1,"b":"착수하다","wi":0},{"k":"mc","s":"‘계속되던 것이 멈추다’라는 뜻의 낱말은?","o":["호소하다","강조하다","설득하다","그치다"],"a":3,"b":"그치다","wi":3},{"k":"ox","s":"‘비롯하다’는 어떤 일을 완전히 끝맺는다는 뜻이다 (O/X)","a":1,"wi":1,"fx":-1}],"tip":"착수하다는 일에 손을 대어 시작함, 비롯하다는 처음 시작됨, 마치다는 끝냄이에요."},{"day":27,"part":2,"theme":"변화 · 성장","words":[{"w":"도약하다","m":"크게 뛰어올라 매우 빠르게 발전하다.","e":"우리 축구부는 꾸준한 연습으로 올해 크게 도약했어.","tag":["비슷","비상하다"]},{"w":"성숙하다","m":"성장하여 어른스러워지다.","e":"한 달 캠프를 다녀오니 마음이 한 뼘 성숙해진 것 같아.","tag":["비슷","어른스럽다"]},{"w":"무르익다","m":"과일이 충분히 익거나 일이 잘되어 때가 되다.","e":"감이 무르익어 단맛이 가득했다.","tag":["비슷","익다"]},{"w":"진화하다","m":"더 나은 모습으로 변해 가다.","e":"작은 로봇이 스스로 진화하는 영화를 봤어.","tag":["비슷","발전하다"]},{"w":"성장하다","m":"자라서 커지거나 발전하다.","e":"책을 많이 읽고 글쓰기 실력이 쑥 성장했어.","tag":["비슷","자라다"]}],"q":[{"k":"mc","s":"‘성장하여 어른스러워지다’라는 뜻의 낱말은?","o":["버티다","꾸짖다","거느리다","성숙하다"],"a":3,"b":"성숙하다","wi":1},{"k":"mc","s":"‘더 나은 모습으로 변해 가다’라는 뜻의 낱말은?","o":["진화하다","설득하다","호소하다","격려하다"],"a":0,"b":"진화하다","wi":3},{"k":"ox","s":"‘과일이 충분히 익거나 일이 잘되어 때가 되다’ → 무르익다 (O/X)","a":0,"wi":2,"fx":2}],"tip":"도약하다는 크게 뛰어올라 발전함, 성장하다는 자라서 커지는 것이에요."},{"day":28,"part":2,"theme":"돕기 · 지원","words":[{"w":"지원하다","m":"돕거나 도와주려고 나서다.","e":"시에서 우리 학교 도서관에 책을 지원해 주었다.","tag":["비슷","돕다"]},{"w":"후원하다","m":"뒤에서 도와주거나 돈·물건을 보태다.","e":"마을 가게들이 작은 축제를 후원했어.","tag":["비슷","보태다"]},{"w":"거들다","m":"옆에서 도와 손을 보태다.","e":"엄마가 설거지를 하실 때 옆에서 거들었어.","tag":["비슷","돕다"]},{"w":"일조하다","m":"힘을 보태어 도움이 되다.","e":"작은 절약도 지구를 지키는 데 일조한다.","tag":["비슷","도움이 되다"]},{"w":"원조하다","m":"물건이나 돈을 보태어 돕다.","e":"이웃 나라에 식량을 원조했다.","tag":["비슷","지원하다"]}],"q":[{"k":"mc","s":"‘옆에서 도와 손을 보태다’라는 뜻의 낱말은?","o":["거들다","버티다","꾸짖다","정진하다"],"a":0,"b":"거들다","wi":2},{"k":"mc","s":"‘힘을 보태어 도움이 되다’라는 뜻의 낱말은?","o":["질책하다","야단치다","일조하다","꾸짖다"],"a":2,"b":"일조하다","wi":3},{"k":"ox","s":"‘후원하다’는 남의 잘못을 따져 나무란다는 뜻이다 (O/X)","a":1,"wi":1,"fx":-1}],"tip":"지원·후원하다는 필요를 도와주는 것, 거들다는 옆에서 손을 보태 돕는 것이에요."},{"day":29,"part":2,"theme":"정도 부사 ①","words":[{"w":"유난히","m":"다른 때나 다른 것보다 특별히 더.","e":"올해는 유난히 눈이 많이 내렸어.","tag":["비슷","특별히"]},{"w":"몹시","m":"매우 심하게.","e":"발표가 끝나자 몹시 긴장했던 마음이 풀렸어.","tag":["비슷","매우"]},{"w":"훨씬","m":"크게 차이가 나게.","e":"기차가 버스보다 훨씬 빠르다.","tag":["비슷","더욱"]},{"w":"결코","m":"앞으로 절대로 (뒤에 ‘않다’가 온다).","e":"친구를 결코 배신하지 않을 거야.","tag":["비슷","절대"]},{"w":"도저히","m":"아무리 해도 (뒤에 부정어가 온다).","e":"그 문제는 도저히 풀 수가 없었어.","tag":["비슷","아무리 해도"]}],"q":[{"k":"mc","s":"올해는 (        ) 감기가 심하게 유행했다. 빈칸에 알맞은 말은?","o":["유난히","이내","한껏","마땅히"],"a":0,"b":"유난히","wi":0},{"k":"mc","s":"‘아무리 해도’라는 뜻으로 부정어와 함께 쓰이는 낱말은?","o":["마침","이내","도저히","한껏"],"a":2,"b":"도저히","wi":4},{"k":"ox","s":"‘훨씬’은 앞으로 절대로 하지 않겠다는 강한 의지를 나타낸다 (O/X)","a":1,"wi":2,"fx":-1}],"tip":"결코는 뒤에 ‘않다’가, 도저히는 ‘할 수 없다’ 같은 부정 표현과 함께 써요."},{"day":30,"part":2,"theme":"정도 부사 ②","words":[{"w":"마땅히","m":"당연히 그렇게 해야 할 만큼.","e":"도와준 이에게는 마땅히 고마움을 표해야 해.","tag":["비슷","당연히"]},{"w":"마침","m":"때마침 공교롭게.","e":"비가 오려던 차에 마침 우산을 가져왔어.","tag":["비슷","때마침"]},{"w":"문득","m":"생각이나 느낌이 갑자기.","e":"길을 걷다 문득 옛 친구가 보고 싶어졌어.","tag":["비슷","갑자기"]},{"w":"한껏","m":"힘이나 마음을 다할 만큼.","e":"선수는 이긴 기쁨을 한껏 누렸어.","tag":["비슷","마음껏"]},{"w":"이내","m":"그 사이에 곧.","e":"눈사람은 햇빛을 받더니 이내 녹아 버렸어.","tag":["비슷","곧"]}],"q":[{"k":"mc","s":"‘생각이나 느낌이 갑자기’라는 뜻의 낱말은?","o":["몹시","유난히","훨씬","문득"],"a":3,"b":"문득","wi":2},{"k":"mc","s":"‘힘이나 마음을 다할 만큼’이라는 뜻의 낱말은?","o":["유난히","몹시","한껏","도저히"],"a":2,"b":"한껏","wi":3},{"k":"ox","s":"‘때마침 공교롭게’ → 마침 (O/X)","a":0,"wi":1,"fx":1}],"tip":"마침은 때가 딱 맞게, 이내는 잠시 후 곧, 문득은 갑자기 떠오르는 모양이에요."},{"day":31,"part":3,"theme":"정보 · 매체","words":[{"w":"정보","m":"알아야 할 내용이나 소식.","e":"인터넷에서 찾은 정보가 정확한지 꼭 확인해요.","h":"情報","n":"情 뜻 정 · 報 알릴 보","tag":["비슷","소식"]},{"w":"매체","m":"정보를 널리 전하는 수단.","e":"신문, 라디오, 인터넷은 모두 매체예요.","h":"媒體","n":"媒 중매할 매 · 體 몸 체","tag":["비슷","수단"]},{"w":"자료","m":"어떤 일의 바탕이 되는 재료나 근거.","e":"도서관에서 발표에 쓸 자료를 빌렸어.","h":"資料","n":"資 재물 자 · 料 헤아릴 료","tag":["비슷","재료"]},{"w":"출처","m":"어떤 것이 나오거나 생긴 곳.","e":"보고서에 정보의 출처를 꼭 적어야 해.","h":"出處","n":"出 날 출 · 處 곳 처","tag":["비슷","근원"]},{"w":"광고","m":"상품이나 서비스를 널리 알림.","e":"TV 광고를 보고 그 과자를 사고 싶어졌어.","h":"廣告","n":"廣 넓을 광 · 告 알릴 고","tag":["비슷","홍보"]}],"q":[{"k":"mc","s":"‘어떤 일의 바탕이 되는 재료나 근거’를 뜻하는 낱말은?","o":["자료","광고","정보","매체"],"a":0,"b":"자료","wi":2},{"k":"mc","s":"TV나 인터넷으로 상품을 널리 알리는 일을 뜻하는 한자어는?","o":["정보","출처","매체","광고"],"a":3,"b":"광고","wi":4},{"k":"ox","s":"‘정보를 널리 전하는 수단’ → 매체 (O/X)","a":0,"wi":1,"fx":1}],"tip":"매체는 정보를 전하는 수단, 자료는 바탕이 되는 재료, 출처는 나온 곳이에요."},{"day":32,"part":3,"theme":"환경 · 생태","words":[{"w":"생태","m":"생물이 자연에서 살아가는 모습과 상태.","e":"습지의 생태를 조사하러 현장에 갔어.","h":"生態","n":"生 날 생 · 態 모양 태","tag":["비슷","자연"]},{"w":"오염","m":"더럽혀져 나빠짐.","e":"강물이 오염되어 물고기가 살기 어려워졌어.","h":"汚染","n":"汚 더러울 오 · 染 물들 염","tag":["비슷","더러워짐"]},{"w":"멸종","m":"생물의 종류가 완전히 없어짐.","e":"서식지를 지키지 않으면 위기의 동물이 멸종할 수 있어.","h":"滅種","n":"滅 멸할 멸 · 種 씨 종","tag":["비슷","사라짐"]},{"w":"보호","m":"지켜서 다치거나 나빠지지 않게 함.","e":"천연기념물을 보호하는 노력이 필요해.","h":"保護","n":"保 지킬 보 · 護 지킬 호","tag":["비슷","지킴"]},{"w":"자원","m":"쓸 수 있는 재료나 힘의 원천.","e":"물은 아끼고 지켜야 할 소중한 자원이야.","h":"資源","n":"資 재물 자 · 源 근원 원","tag":["비슷","원천"]}],"q":[{"k":"mc","s":"‘생물의 종류가 완전히 없어짐’을 뜻하는 낱말은?","o":["보호","자원","생태","멸종"],"a":3,"b":"멸종","wi":2},{"k":"mc","s":"‘지켜서 다치거나 나빠지지 않게 함’을 뜻하는 낱말은?","o":["광고","멸종","보호","오염"],"a":2,"b":"보호","wi":3},{"k":"ox","s":"‘오염’은 물이나 공기가 깨끗해진다는 뜻이다 (O/X)","a":1,"wi":1,"fx":-1}],"tip":"오염은 더럽혀지는 것, 보호는 지켜내는 것, 자원은 쓸 수 있는 재료예요."},{"day":33,"part":3,"theme":"사회 · 질서","words":[{"w":"질서","m":"여러 사람이 함께 지키는 가지런한 차례와 상태.","e":"줄을 서서 질서를 지켰어.","h":"秩序","n":"秩 차례 질 · 序 차례 서","tag":["비슷","차례"]},{"w":"규칙","m":"여럿이 함께 지키기로 정한 약속.","e":"교실 규칙을 스스로 지키자.","h":"規則","n":"規 법 규 · 則 법칙 칙","tag":["비슷","약속"]},{"w":"제도","m":"사회가 잘 돌아가도록 오래 정해 둔 방식.","e":"우리나라는 의무 교육 제도를 운영하고 있어.","h":"制度","n":"制 지을 제 · 度 법도 도","tag":["비슷","방식"]},{"w":"공동체","m":"함께 살아가는 사람들의 모임.","e":"우리는 마을이라는 공동체의 한 사람이에요.","h":"共同體","n":"共 함께 공 · 同 같을 동 · 體 몸 체","tag":["비슷","모임"]},{"w":"법률","m":"나라에서 정한, 국민이 지켜야 할 규칙.","e":"법률을 지키는 것은 국민의 기본이야.","h":"法律","n":"法 법 법 · 律 법칙 률","tag":["비슷","법"]}],"q":[{"k":"mc","s":"‘여럿이 함께 지키기로 정한 약속’을 뜻하는 낱말은?","o":["공동체","규칙","제도","법률"],"a":1,"b":"규칙","wi":1},{"k":"mc","s":"‘함께 살아가는 사람들의 모임’을 뜻하는 낱말은?","o":["법률","공동체","제도","질서"],"a":1,"b":"공동체","wi":3},{"k":"ox","s":"‘나라에서 정한, 국민이 지켜야 할 규칙’ → 법률 (O/X)","a":0,"wi":4,"fx":4}],"tip":"질서는 가지런한 차례, 규칙은 함께 정한 약속, 제도는 사회가 정해 둔 방식이에요."},{"day":34,"part":3,"theme":"경제 · 소비","words":[{"w":"소비","m":"돈이나 물건을 씀.","e":"용돈을 아껴 쓰는 소비 습관을 기르자.","h":"消費","n":"消 사라질 소 · 費 쓸 비","tag":["비슷","쓰임"]},{"w":"생산","m":"물건을 만들어 냄.","e":"우리 마을 농장에서는 하루에 많은 딸기를 생산해.","h":"生産","n":"生 날 생 · 産 낳을 산","tag":["비슷","만들기"]},{"w":"유통","m":"물건이 여러 곳으로 흘러 다님.","e":"신선한 채소가 시장으로 유통되는 과정을 알아봤어.","h":"流通","n":"流 흐를 류 · 通 통할 통","tag":["비슷","흐름"]},{"w":"수요","m":"무엇을 필요로 하여 찾음.","e":"여름에는 시원한 음료의 수요가 늘어.","h":"需要","n":"需 쓰일 수 · 要 요할 요","tag":["반대","공급"]},{"w":"공급","m":"필요한 것을 내어 줌.","e":"시장에 장난감이 충분히 공급되었다.","h":"供給","n":"供 이바지할 공 · 給 줄 급","tag":["반대","수요"]}],"q":[{"k":"mc","s":"‘물건이 여러 곳으로 흘러 다님’을 뜻하는 낱말은?","o":["공급","생산","수요","유통"],"a":3,"b":"유통","wi":2},{"k":"mc","s":"‘무엇을 필요로 하여 찾음’을 뜻하는 낱말은?","o":["수요","생산","소비","유통"],"a":0,"b":"수요","wi":3},{"k":"ox","s":"‘수요’는 필요한 것을 내어 준다는 뜻이다 (O/X)","a":1,"wi":3,"fx":-1}],"tip":"생산은 만들기, 소비는 쓰기, 유통은 흘러 다니기, 수요 ↔ 공급은 짝이에요."},{"day":35,"part":3,"theme":"문화 · 예술","words":[{"w":"문화","m":"한 사회가 오래 쌓아 온 생활 방식과 가치.","e":"여러 나라의 문화를 배우며 서로를 이해했어.","h":"文化","n":"文 글월 문 · 化 될 화","tag":["비슷","생활"]},{"w":"전통","m":"오래전부터 이어져 내려오는 방식.","e":"설에 떡국을 먹는 것은 우리의 전통이야.","h":"傳統","n":"傳 전할 전 · 統 계통 통","tag":["비슷","예로부터"]},{"w":"유산","m":"앞사람이 남겨 준 재산이나 문화.","e":"한글은 우리가 꼭 지켜야 할 문화 유산이야.","h":"遺産","n":"遺 남길 유 · 産 낳을 산","tag":["비슷","남겨진 것"]},{"w":"예술","m":"아름다움을 표현하는 활동과 그 결과.","e":"그림, 음악, 춤은 모두 예술이에요.","h":"藝術","n":"藝 재주 예 · 術 재주 술","tag":["비슷","아름다움"]},{"w":"감상","m":"아름다움을 느끼며 음미함.","e":"미술관에서 그림을 감상했어.","h":"鑑賞","n":"鑑 볼 감 · 賞 상줄 상","tag":["비슷","음미"]}],"q":[{"k":"mc","s":"‘오래전부터 이어져 내려오는 방식’을 뜻하는 낱말은?","o":["문화","예술","유산","전통"],"a":3,"b":"전통","wi":1},{"k":"mc","s":"‘아름다움을 느끼며 음미함’을 뜻하는 낱말은?","o":["예술","감상","생산","문화"],"a":1,"b":"감상","wi":4},{"k":"ox","s":"‘앞사람이 남겨 준 재산이나 문화’ → 유산 (O/X)","a":0,"wi":2,"fx":2}],"tip":"문화는 생활 방식, 전통은 오래 이어져 온 방식, 유산은 물려받은 것이에요."},{"day":36,"part":3,"theme":"과학 · 탐구","words":[{"w":"실험","m":"실제로 해 보아 확인함.","e":"물이 어는 온도를 실험으로 알아냈어.","h":"實驗","n":"實 실제 실 · 驗 시험할 염","tag":["비슷","시험"]},{"w":"가설","m":"일단 세워 보는 임시적인 설명.","e":"‘식물은 빛이 있어야 자란다’는 가설을 세웠어.","h":"假說","n":"假 거짓 가 · 說 말씀 설","tag":["비슷","짐작"]},{"w":"원리","m":"기본이 되는 이치.","e":"비행기가 날 수 있는 원리를 배웠어.","h":"原理","n":"原 근원 원 · 理 다스릴 리","tag":["비슷","이치"]},{"w":"현상","m":"눈앞에 나타나는 일이나 모습.","e":"무지개는 빛이 꺾여 생기는 현상이야.","h":"現象","n":"現 나타날 현 · 象 코끼리 상","tag":["비슷","모습"]},{"w":"측정","m":"너비, 무게 따위를 재어 정함.","e":"줄자로 교실의 가로 길이를 측정했어.","h":"測定","n":"測 잴 측 · 定 정할 정","tag":["비슷","재기"]}],"q":[{"k":"mc","s":"‘일단 세워 보는 임시적인 설명’을 뜻하는 낱말은?","o":["원리","실험","가설","현상"],"a":2,"b":"가설","wi":1},{"k":"mc","s":"‘너비, 무게 따위를 재어 정함’을 뜻하는 낱말은?","o":["측정","실험","원리","현상"],"a":0,"b":"측정","wi":4},{"k":"ox","s":"‘현상’은 기본이 되는 이치라는 뜻이다 (O/X)","a":1,"wi":3,"fx":-1}],"tip":"가설은 임시 설명, 원리는 기본 이치, 현상은 눈앞에 나타나는 일이에요."},{"day":37,"part":3,"theme":"지리 · 공간","words":[{"w":"지역","m":"어떤 기준으로 나눈 땅의 범위.","e":"우리 지역에는 도서관이 세 곳이나 있어.","h":"地域","n":"地 땅 지 · 域 지경 역","tag":["비슷","동네"]},{"w":"기후","m":"어느 지역의 오랜 날씨 상태.","e":"우리나라는 사계절이 분명한 기후를 보여.","h":"氣候","n":"氣 기운 기 · 候 기후 후","tag":["비슷","날씨"]},{"w":"지형","m":"땅의 생김새.","e":"산과 강이 어우러진 지형을 지도에서 찾았어.","h":"地形","n":"地 땅 지 · 形 모양 형","tag":["비슷","생김새"]},{"w":"인구","m":"한 지역에 사는 사람의 수.","e":"이 마을은 인구가 천 명이 조금 넘어.","h":"人口","n":"人 사람 인 · 口 입 구","tag":["비슷","사람 수"]},{"w":"도시","m":"사람과 건물이 많이 모여 있는 곳.","e":"시골에서 도시로 이사 간 친구가 많아졌어.","h":"都市","n":"都 도읍 도 · 市 저자 시","tag":["반대","시골"]}],"q":[{"k":"mc","s":"‘어느 곳의 오랜 날씨 상태’를 뜻하는 낱말은?","o":["지형","지역","기후","인구"],"a":2,"b":"기후","wi":1},{"k":"mc","s":"‘땅의 생김새’를 뜻하는 낱말은?","o":["인구","도시","지형","기후"],"a":2,"b":"지형","wi":2},{"k":"ox","s":"‘한 지역에 사는 사람의 수’ → 인구 (O/X)","a":0,"wi":3,"fx":3}],"tip":"기후는 오랜 날씨, 지형은 땅의 생김새, 인구는 사는 사람의 수예요."},{"day":38,"part":3,"theme":"역사 · 시대","words":[{"w":"역사","m":"지나간 일의 기록.","e":"우리나라 역사를 연표로 정리했어.","h":"歷史","n":"歷 지날 력 · 史 역사 사","tag":["비슷","지난일"]},{"w":"시대","m":"어떤 기준으로 나눈 긴 시간의 구간.","e":"조선 시대 사람들은 한복을 입었어.","h":"時代","n":"時 때 시 · 代 대신할 대","tag":["비슷","시절"]},{"w":"유물","m":"앞사람이 남긴 물건.","e":"박물관에서 신라의 유물을 보았어.","h":"遺物","n":"遺 남길 유 · 物 물건 물","tag":["비슷","남은 물건"]},{"w":"세기","m":"백 년을 단위로 세는 시간.","e":"21세기는 정보 통신 기술이 빠르게 발달한 때야.","h":"世紀","n":"世 인간 세 · 紀 벼리 기","tag":["비슷","백 년"]},{"w":"선조","m":"먼 윗대의 조상.","e":"선조들이 남긴 문화를 배우고 이어가야 해.","h":"先祖","n":"先 먼저 선 · 祖 조상 조","tag":["비슷","조상"]}],"q":[{"k":"mc","s":"‘백 년을 단위로 세는 시간’을 뜻하는 낱말은?","o":["세기","역사","시대","유물"],"a":0,"b":"세기","wi":3},{"k":"mc","s":"‘지나간 일의 기록’을 뜻하는 낱말은?","o":["선조","역사","세기","시대"],"a":1,"b":"역사","wi":0},{"k":"ox","s":"‘선조’는 앞으로 태어날 다음 세대의 아이들을 뜻한다 (O/X)","a":1,"wi":4,"fx":-1}],"tip":"역사는 지나간 일의 기록, 시대·세기는 시간을 나눈 단위, 유물은 남겨진 물건이에요."},{"day":39,"part":3,"theme":"언어 · 표현","words":[{"w":"어휘","m":"어떤 범위 안에서 쓰는 낱말의 전체.","e":"책을 많이 읽으면 어휘가 풍부해져.","h":"語彙","n":"語 말씀 어 · 彙 모을 휘","tag":["비슷","낱말"]},{"w":"문장","m":"생각을 이루는 글의 마디.","e":"짧은 문장으로 말을 정확하게 전해.","h":"文章","n":"文 글월 문 · 章 글 장","tag":["비슷","글"]},{"w":"함축","m":"속뜻을 품고 있어 겉으로 다 드러내지 않음.","e":"시는 짧지만 함축된 뜻이 깊어.","h":"含蓄","n":"含 머금을 함 · 蓄 모을 축","tag":["비슷","속뜻"]},{"w":"어조","m":"말이나 글에서 드러나는 분위기와 느낌.","e":"선생님은 따뜻한 어조로 읽으라고 하셨어.","h":"語調","n":"語 말씀 어 · 調 고를 조","tag":["비슷","말투"]},{"w":"표현","m":"생각이나 느낌을 드러내어 보임.","e":"감정을 표현하는 다양한 방법을 배웠어.","h":"表現","n":"表 겉 표 · 現 나타날 현","tag":["비슷","드러냄"]}],"q":[{"k":"mc","s":"‘어떤 범위 안에서 쓰는 낱말의 전체’를 뜻하는 낱말은?","o":["어휘","어조","표현","문장"],"a":0,"b":"어휘","wi":0},{"k":"mc","s":"‘말이나 글에서 드러나는 분위기와 느낌’을 뜻하는 낱말은?","o":["어휘","함축","문장","어조"],"a":3,"b":"어조","wi":3},{"k":"ox","s":"‘함축’은 속뜻을 숨기지 않고 모두 겉으로 드러낸다는 뜻이다 (O/X)","a":1,"wi":2,"fx":-1}],"tip":"어휘는 쓰는 낱말 전체, 어조는 말·글의 분위기, 함축은 속뜻을 품은 것이에요."},{"day":40,"part":3,"theme":"비판 · 편견","words":[{"w":"비판","m":"잘못이나 모자란 점을 따져 밝힘.","e":"친구의 글을 비판만 하기보다 칭찬할 점부터 찾았어.","h":"批判","n":"批 비평할 비 · 判 판단할 판","tag":["비슷","따지기"]},{"w":"편견","m":"한쪽으로 치우친 생각.","e":"편견을 버리고 친구를 있는 그대로 바라봐야 해.","h":"偏見","n":"偏 치우칠 편 · 見 볼 견","tag":["비슷","치우친 생각"]},{"w":"오해","m":"사실을 그릇되게 이해함.","e":"작은 오해로 친구와 하루 종일 어색했어.","h":"誤解","n":"誤 그르칠 오 · 解 풀 해","tag":["비슷","착각"]},{"w":"인식","m":"깨달아 아는 것.","e":"환경을 소중히 여기는 인식이 높아졌다.","h":"認識","n":"認 알 인 · 識 알 식","tag":["비슷","깨달음"]},{"w":"성찰","m":"자기 마음이나 행동을 돌이켜 살핌.","e":"일기를 쓰며 오늘 하루를 성찰했어.","h":"省察","n":"省 살필 성 · 察 살펴볼 찰","tag":["비슷","돌아봄"]}],"q":[{"k":"mc","s":"‘한쪽으로 치우친 생각’을 뜻하는 낱말은?","o":["편견","비판","인식","오해"],"a":0,"b":"편견","wi":1},{"k":"mc","s":"‘자기 마음이나 행동을 돌이켜 살핌’을 뜻하는 낱말은?","o":["비판","오해","성찰","인식"],"a":2,"b":"성찰","wi":4},{"k":"ox","s":"‘사실을 그릇되게 이해함’ → 오해 (O/X)","a":0,"wi":2,"fx":2}],"tip":"비판은 잘못을 따져 밝힘, 편견은 치우친 생각, 성찰은 자신을 돌이켜 봄이에요."},{"day":41,"part":3,"theme":"원인 · 해결","words":[{"w":"원인","m":"어떤 일이 일어난 까닭.","e":"문제의 원인을 찾아야 해결할 수 있어.","h":"原因","n":"原 근원 원 · 因 인할 인","tag":["반대","결과"]},{"w":"해소","m":"어려움이나 얽힌 문제를 풀어 없앰.","e":"오해가 풀리자 둘 사이의 갈등이 해소되었어.","h":"解消","n":"解 풀 해 · 消 사라질 소","tag":["비슷","풀림"]},{"w":"대책","m":"어려운 일에 맞서 이겨 낼 방법.","e":"미세 먼지 대책을 함께 세워 보자.","h":"對策","n":"對 대할 대 · 策 꾀 책","tag":["비슷","대응책"]},{"w":"단서","m":"문제를 풀 실마리가 되는 것.","e":"글에서 답을 찾을 단서를 발견했어.","h":"端緖","n":"端 실마리 단 · 緖 실마리 서","tag":["비슷","실마리"]},{"w":"해법","m":"문제를 푸는 방법.","e":"어려운 문제일수록 차분히 해법을 찾아야 해.","h":"解法","n":"解 풀 해 · 法 법 법","tag":["비슷","풀이법"]}],"q":[{"k":"mc","s":"‘어려운 일에 맞서 이겨 낼 방법’을 뜻하는 낱말은?","o":["단서","대책","유물","원인"],"a":1,"b":"대책","wi":2},{"k":"mc","s":"‘문제를 풀 실마리가 되는 것’을 뜻하는 낱말은?","o":["원인","단서","대책","해법"],"a":1,"b":"단서","wi":3},{"k":"ox","s":"‘어떤 일이 일어난 까닭’ → 원인 (O/X)","a":0,"wi":0,"fx":0}],"tip":"원인은 일이 일어난 까닭, 대책은 맞서 이길 방법, 해법은 푸는 방법이에요."},{"day":42,"part":3,"theme":"진로 · 적성","words":[{"w":"진로","m":"앞으로 나아갈 길이나 방향.","e":"관심 있는 분야를 찾아 진로를 정해 가고 있어.","h":"進路","n":"進 나아갈 진 · 路 길 로","tag":["비슷","앞길"]},{"w":"적성","m":"어떤 일에 알맞은 타고난 성질.","e":"손으로 만드는 일에 적성이 잘 맞았어.","h":"適性","n":"適 알맞을 적 · 性 성질 성","tag":["비슷","알맞음"]},{"w":"재능","m":"남다르게 잘하는 재주.","e":"친구는 그림에 재능이 있어 상을 받았어.","h":"才能","n":"才 재주 재 · 能 능할 능","tag":["비슷","재주"]},{"w":"소질","m":"어떤 일을 할 수 있는 바탕이 되는 성질.","e":"음악에 소질이 있는 친구는 피아노를 빨리 배웠어.","h":"素質","n":"素 본디 소 · 質 바탕 질","tag":["비슷","바탕"]},{"w":"역량","m":"어떤 일을 해낼 수 있는 힘과 능력.","e":"여러 활동을 하며 리더로서의 역량을 키웠어.","h":"力量","n":"力 힘 력 · 量 헤아릴 량","tag":["비슷","능력"]}],"q":[{"k":"mc","s":"‘남다르게 잘하는 재주’를 뜻하는 낱말은?","o":["적성","진로","역량","재능"],"a":3,"b":"재능","wi":2},{"k":"mc","s":"‘어떤 일을 해낼 수 있는 힘과 능력’을 뜻하는 낱말은?","o":["소질","역량","진로","적성"],"a":1,"b":"역량","wi":4},{"k":"ox","s":"‘적성’은 앞으로 나아갈 길이나 방향을 뜻한다 (O/X)","a":1,"wi":1,"fx":-1}],"tip":"적성은 일에 맞는 성질, 재능은 남다른 재주, 소질은 바탕이 되는 성질이에요."},{"day":43,"part":3,"theme":"규범 · 준수","words":[{"w":"규범","m":"사람들이 지켜야 할 마땅한 기준.","e":"예절은 사회에서 지켜야 할 규범이야.","h":"規範","n":"規 법 규 · 範 법 범","tag":["비슷","기준"]},{"w":"준수","m":"정한 규칙을 좇아 지킴.","e":"교통 법규를 준수하는 습관을 들이자.","h":"遵守","n":"遵 좇을 준 · 守 지킬 수","tag":["비슷","지킴"]},{"w":"위반","m":"규칙이나 약속을 어김.","e":"교통 규칙을 위반하면 큰 사고가 날 수 있어.","h":"違反","n":"違 어길 위 · 反 돌이킬 반","tag":["반대","준수"]},{"w":"금지","m":"하지 못하게 함.","e":"교내에서는 위험한 장난을 금지하고 있어.","h":"禁止","n":"禁 금할 금 · 止 그칠 지","tag":["반대","허용"]},{"w":"허용","m":"하도록 내어 줌.","e":"간식은 쉬는 시간에만 허용된다.","h":"許容","n":"許 허락할 허 · 容 얼굴 용","tag":["반대","금지"]}],"q":[{"k":"mc","s":"‘사람들이 지켜야 할 마땅한 기준’을 뜻하는 낱말은?","o":["준수","위반","규범","허용"],"a":2,"b":"규범","wi":0},{"k":"mc","s":"‘정한 규칙을 좇아 지킴’을 뜻하는 낱말은?","o":["준수","허용","금지","규범"],"a":0,"b":"준수","wi":1},{"k":"ox","s":"‘하지 못하게 함’ → 금지 (O/X)","a":0,"wi":3,"fx":3}],"tip":"규범은 지켜야 할 기준, 준수는 규칙을 지킴, 위반은 규칙을 어김이에요."},{"day":44,"part":3,"theme":"논증 · 근거","words":[{"w":"입증","m":"뚜렷한 근거로 사실을 증명함.","e":"영상 자료로 자신의 말이 옳다는 것을 입증했어.","h":"立證","n":"立 설 립 · 證 증거 증","tag":["비슷","증명"]},{"w":"반증","m":"반대되는 근거로 그른 것임을 밝힘.","e":"이번 실험 결과는 내 생각이 틀렸다는 반증이었다.","h":"反證","n":"反 돌이킬 반 · 證 증거 증","tag":["비슷","뒤집음"]},{"w":"전제","m":"다른 일의 바탕이 되는 먼저의 조건.","e":"모두가 안전하다는 전제로 계획을 세웠어.","h":"前提","n":"前 앞 전 · 提 들 제","tag":["비슷","바탕 조건"]},{"w":"결론","m":"마지막으로 정리하여 내린 판단.","e":"토론 끝에 우리 모둠의 결론을 발표했어.","h":"結論","n":"結 맺을 결 · 論 논할 론","tag":["비슷","최종 판단"]},{"w":"개요","m":"대강의 중요한 내용만 간추린 것.","e":"책의 개요를 먼저 읽고 본문을 펼쳤어.","h":"槪要","n":"槪 대개 개 · 要 요할 요","tag":["비슷","줄거리"]}],"q":[{"k":"mc","s":"‘뚜렷한 근거로 사실을 증명함’을 뜻하는 낱말은?","o":["입증","개요","전제","결론"],"a":0,"b":"입증","wi":0},{"k":"mc","s":"‘대강의 중요한 내용만 간추린 것’을 뜻하는 낱말은?","o":["결론","전통","전제","개요"],"a":3,"b":"개요","wi":4},{"k":"ox","s":"‘전제’는 마지막으로 정리하여 내린 판단을 뜻한다 (O/X)","a":1,"wi":2,"fx":-1}],"tip":"입증은 근거로 증명함, 반증은 그름을 밝힘, 전제는 먼저의 조건이에요."},{"day":45,"part":3,"theme":"가치 · 태도","words":[{"w":"태도","m":"어떤 일이나 사람을 대하는 마음가짐.","e":"친구의 말을 끝까지 듣는 태도가 필요해.","h":"態度","n":"態 모양 태 · 度 법도 도","tag":["비슷","마음가짐"]},{"w":"의지","m":"어떤 일을 해내려는 굳은 마음.","e":"힘든 일일수록 꺾이지 않겠다는 의지가 중요해.","h":"意志","n":"意 뜻 의 · 志 뜻 지","tag":["비슷","굳은 마음"]},{"w":"겸허","m":"잘할수록 겸손하고 비움이 있는 마음.","e":"상을 받고도 겸허한 마음으로 더 노력하겠다고 했어.","h":"謙虛","n":"謙 겸손할 겸 · 虛 빌 허","tag":["비슷","겸손"]},{"w":"책임감","m":"맡은 일을 해내야 한다는 마음.","e":"학급 도우미로서 책임감을 느꼈어.","h":"責任感","n":"責 꾸짖을 책 · 任 맡길 임 · 感 느낄 감","tag":["비슷","맡은 일"]},{"w":"열정","m":"어떤 일에 뜨겁게 쏟는 마음.","e":"축구를 향한 열정으로 매일 연습했어.","h":"熱情","n":"熱 뜨거울 열 · 情 뜻 정","tag":["비슷","뜨거운 마음"]}],"q":[{"k":"mc","s":"‘어떤 일을 해내려는 굳은 마음’을 뜻하는 낱말은?","o":["태도","의지","겸허","열정"],"a":1,"b":"의지","wi":1},{"k":"mc","s":"‘맡은 일을 해내야 한다는 마음’을 뜻하는 낱말은?","o":["책임감","태도","겸허","의지"],"a":0,"b":"책임감","wi":3},{"k":"ox","s":"‘잘할수록 겸손하고 비움이 있는 마음’ → 겸허 (O/X)","a":0,"wi":2,"fx":2}],"tip":"태도는 대하는 마음가짐, 의지는 해내려는 굳은 마음, 열정은 뜨겁게 쏟는 마음이에요."},{"day":46,"part":4,"theme":"헷갈리는 낱말 ①","words":[{"w":"부딪치다 / 부딪히다","m":"부딪치다=서로 세게 맞닿다 / 부딪히다=다른 것에 닿게 되다.","e":"급하게 뛰다가 친구와 부딪쳤고, 그 충격으로 벽에 부딪혀 넘어졌어."},{"w":"띠다 / 띄다","m":"띠다=빛깔이나 느낌을 가지거나 드러내다 / 띄다=사이를 벌리다.","e":"얼굴에 미소를 띠며 인사했고, 자동차들은 안전거리를 띄고 달렸어."},{"w":"받치다 / 바치다","m":"받치다=밑에서 괴거나 위로 올려 들다 / 바치다=드리거나 내어 놓다.","e":"쟁반을 양손으로 받치고 나르다가, 할머니께 정성스러운 쿠키를 바치기로 했어."},{"w":"일절 / 일체","m":"일절=전혀 (뒤에 부정어) / 일체=모든 것, 모두.","e":"수업 시간에는 잡담을 일절 하지 않았고, 그 일은 일체 신경 쓰지 않기로 했어."},{"w":"걷잡다 / 겉잡다","m":"걷잡다=달아나거나 어지러운 것을 붙들어 멈추게 하다 / ‘겉잡다’는 틀린 표기.","e":"화가 나서 걷잡을 수가 없었어. ‘겉잡을 수 없다’는 틀린 말이야."}],"q":[{"k":"mc","s":"‘서로 세게 맞닿다’라는 뜻의 말은?","o":["띠다","바치다","부딪치다","부딪히다"],"a":2,"b":"부딪치다","wi":0},{"k":"mc","s":"‘드리거나 내어 놓다’라는 뜻의 말은?","o":["걷잡다","바치다","띄다","받치다"],"a":1,"b":"바치다","wi":2},{"k":"ox","s":"‘그 일은 일절 신경 쓰지 마’에서 ‘일절’은 ‘모두’라는 뜻이다 (O/X)","a":1,"wi":3,"fx":-1}],"tip":"부딪치다는 내가 세게 맞닿음, 부딪히다는 다른 것에 닿게 됨이에요."},{"day":47,"part":4,"theme":"맞춤법 ①","words":[{"w":"반드시 / 반듯이","m":"반드시=틀림없이 꼭 / 반듯이=기울거나 구김없이.","e":"약속은 반드시 지키고, 책상 위 책은 반듯이 쌓아 두자."},{"w":"부시다 / 부수다","m":"부시다=밝은 빛이 눈을 찔리게 하다 / 부수다=여러 조각으로 깨뜨리다.","e":"눈이 부시게 환했고, 나무 상자를 부수어 땔감을 만들었어."},{"w":"설거지 / 설겆이","m":"설거지=그릇을 씻어 정리함 / ‘설겆이’는 틀린 표기.","e":"밥을 먹고 바로 설거지를 했어. ‘설겆이’라고 쓰면 틀려요."},{"w":"통틀어 / 통털어","m":"통틀어=모두 합쳐 / ‘통털어’는 틀린 표기.","e":"상품은 통틀어 다섯 개이니 한 명씩 나눠 갖자. ‘통털어’는 틀린 말이야."},{"w":"오뚝이 / 오뚜기","m":"오뚝이=쓰러져도 다시 일어서는 장난감 / ‘오뚜기’는 틀린 표기.","e":"오뚝이를 손으로 눌렀다 놓으면 다시 일어나. ‘오뚜기’라고 쓰면 틀려요."}],"q":[{"k":"mc","s":"‘밝은 빛이 눈을 찔리게 하다’라는 뜻의 말은?","o":["부수다","반듯이","받치다","부시다"],"a":3,"b":"부시다","wi":1},{"k":"mc","s":"‘기울거나 구김없이’라는 뜻의 말은?","o":["통틀어","반드시","부시다","반듯이"],"a":3,"b":"반듯이","wi":0},{"k":"ox","s":"‘설거지’가 맞는 표기이고 ‘설겆이’는 틀린 표기이다 (O/X)","a":0,"wi":2,"fx":-1}],"tip":"반드시는 꼭, 반듯이는 기울지 않게! 부시다는 눈이 환한 것, 부수다는 깨뜨림이에요."},{"day":48,"part":4,"theme":"헷갈리는 낱말 ②","words":[{"w":"개발 / 계발","m":"개발=필요한 것을 만들거나 땅을 다스림 / 계발=재능이나 생각을 깨우쳐 키움.","e":"마을 뒷산을 공원으로 개발했고, 그림 재능을 계발하려고 미술반에 들었어."},{"w":"결재 / 결제","m":"결재=윗사람이 허락하고 결정함 / 결제=돈을 주고받으며 거래함.","e":"체험 학습 신청서를 선생님께 올려 결재를 받았고, 문구점에서 공책 값을 결제했어."},{"w":"베다 / 배다","m":"베다=날로 자르다 / 배다=스며들거나 아이를 가지다.","e":"떡을 베어 접시에 담았고, 음식 냄새가 옷에 배었어."},{"w":"새기다 / 세기다","m":"새기다=글씨를 파거나 마음에 깊이 기억하다 / 세기다=셋으로 나누다.","e":"돌에 이름을 새기고, 사과를 셋으로 세기는 방법을 배웠어."},{"w":"안치다 / 앉히다","m":"안치다=밥이나 음식을 솥에 올려 짓다 / 앉히다=앉게 하다.","e":"솥에 밥을 안치고, 동생을 의자에 앉히는 것을 도와주었어."}],"q":[{"k":"mc","s":"‘재능이나 생각을 깨우쳐 키움’이라는 뜻의 말은?","o":["계발","결제","개발","결재"],"a":0,"b":"계발","wi":0},{"k":"mc","s":"‘돈을 주고받으며 거래함’이라는 뜻의 말은?","o":["안치다","계발","결재","결제"],"a":3,"b":"결제","wi":1},{"k":"ox","s":"‘새기다’는 셋으로 나눈다는 뜻이다 (O/X)","a":1,"wi":3,"fx":-1}],"tip":"개발은 새로운 것 만들기, 계발은 재능 깨우기! 결재는 허락, 결제는 돈이에요."},{"day":49,"part":4,"theme":"맞춤법 ②","words":[{"w":"역할 / 역활","m":"역할=맡은 일이나 작용 / ‘역활’은 틀린 표기.","e":"연극에서 주인공 역할을 맡았어. ‘역활’이라고 쓰면 틀려요."},{"w":"대가 / 댓가","m":"대가=일한 만큼 받는 것 / ‘댓가’는 틀린 표기.","e":"도와준 대가로 간식을 받았어. ‘댓가’라고 쓰면 틀려요."},{"w":"웬만하면 / 왠만하면","m":"웬만하면=어지간하면 / ‘왠만하면’은 틀린 표기.","e":"웬만하면 걸어가자. ‘왠만하면’이라고 쓰면 틀려요."},{"w":"할게 / 할께","m":"‘할게’가 맞는 표기 / ‘할께’는 틀린 표기.","e":"내가 먼저 할게. ‘할께’라고 쓰면 틀려요."},{"w":"얘기 / 예기","m":"얘기=이야기의 준말 / ‘예기’는 틀린 표기.","e":"재미있는 얘기를 들려줄게. ‘예기’라고 쓰면 틀려요."}],"q":[{"k":"mc","s":"‘맡은 일이나 작용’을 뜻하는 낱말의 바른 표기는?","o":["얘기","대가","역활","역할"],"a":3,"b":"역할","wi":0},{"k":"mc","s":"‘일한 만큼 받는 것’을 뜻하는 낱말의 바른 표기는?","o":["댓가","얘기","대가","역할"],"a":2,"b":"대가","wi":1},{"k":"ox","s":"‘왠만하면’이 바른 표기이고 ‘웬만하면’은 틀린 표기이다 (O/X)","a":1,"wi":2,"fx":-1}],"tip":"역할·대가·웬만하면·할게·얘기가 바른 표기예요. ‘역활·댓가’는 틀려요!"},{"day":50,"part":4,"theme":"비슷하지만 다른 말 ①","words":[{"w":"이해 / 양해","m":"이해=깊이 알고 받아들임 / 양해=남의 사정을 헤아려 너그러이 용서함.","e":"그 상황은 충분히 이해돼. 늦어서 미안하니 양해해 줘."},{"w":"기억 / 추억","m":"기억=잊지 않고 지님 / 추억=지난 일을 떠올리며 느끼는 그리운 마음.","e":"그날의 기억이 아직 생생해. 할머니 댁에서 놀던 추억이 그리워."},{"w":"관심 / 흥미","m":"관심=마음이 가는 것 / 흥미=재미를 느껴 끌리는 것.","e":"우주에 관심이 많아. 그 책을 읽고 흥미가 생겼어."},{"w":"대화 / 담소","m":"대화=서로 마주 보며 말을 주고받음 / 담소=편하게 웃으며 즐겁게 이야기함.","e":"선생님과 대화를 나눴고, 친구들과 담소를 나누며 기다렸어."},{"w":"부탁 / 요청","m":"부탁=개인적으로 해 달라고 청함 / 요청=공적인 자리에서 정중히 구함.","e":"동생에게 심부름을 부탁했고, 학교에 시설 보수를 요청했어."}],"q":[{"k":"mc","s":"‘남의 사정을 헤아려 너그러이 용서함’을 뜻하는 말은?","o":["양해","추억","이해","기억"],"a":0,"b":"양해","wi":0},{"k":"mc","s":"‘지난 일을 떠올리며 느끼는 그리운 마음’을 뜻하는 말은?","o":["관심","흥미","추억","기억"],"a":2,"b":"추억","wi":1},{"k":"ox","s":"‘흥미’는 재미를 느껴 끌리는 것, ‘관심’은 마음이 가는 것이다 (O/X)","a":0,"wi":2,"fx":-1}],"tip":"이해는 알고 받아들임, 양해는 사정을 헤아려 용서함! 기억은 기억, 추억은 그리움이에요."},{"day":51,"part":4,"theme":"비슷하지만 다른 말 ②","words":[{"w":"발견 / 발명","m":"발견=있던 것을 처음 찾아냄 / 발명=없던 것을 새로 만들어 냄.","e":"우리는 숲에서 희귀한 버섯을 발견했고, 형은 간단한 장치를 발명했어."},{"w":"보상 / 보답","m":"보상=힘쓴 데 대한 값을 주는 것 / 보답=고마운 마음으로 갚는 것.","e":"수고한 사람에게 보상을 주었고, 선생님의 사랑에 보답하고 싶어."},{"w":"예상 / 예측","m":"예상=앞일을 미루어 짐작함 / 예측=자료를 바탕으로 미리 헤아림.","e":"시험 점수는 예상보다 잘 나왔고, 일기 예보는 자료를 바탕으로 날씨를 예측해."},{"w":"주최 / 주관","m":"주최=행사를 맡아 중심에서 벌임 / 주관=행사를 맡아 처리하고 이끎.","e":"축제는 학생회가 주최했고, 진행은 방송부가 주관했어."},{"w":"침묵 / 정적","m":"침묵=말을 하지 않고 잠잠함 / 정적=아무 소리도 들리지 않는 깊은 고요함.","e":"그가 말을 꺼내자 교실은 침묵에 잠겼고, 밤의 마을은 정적에 싸여 있었다."}],"q":[{"k":"mc","s":"‘없던 것을 새로 만들어 냄’을 뜻하는 말은?","o":["발명","보상","보답","발견"],"a":0,"b":"발명","wi":0},{"k":"mc","s":"‘여러 자료를 근거로 미리 내다보아 헤아림’을 뜻하는 말은?","o":["정적","예상","발견","예측"],"a":3,"b":"예측","wi":2},{"k":"ox","s":"‘보상’은 도움이나 사랑에 고마운 마음으로 갚는 것을 뜻한다 (O/X)","a":1,"wi":1,"fx":-1}],"tip":"발견은 있던 것 찾기, 발명은 없던 것 만들기! 보상은 값, 보답은 마음이에요."},{"day":52,"part":4,"theme":"반의어 ① 됨됨이","words":[{"w":"검소 ↔ 사치","m":"검소=꾸밈없이 수수하고 아끼다 / 사치=돈이나 물건을 함부로 씀.","e":"엄마는 검소하게 아껴 쓰고, 사치를 부리는 습관은 옳지 않다고 하셨어."},{"w":"근면 ↔ 태만","m":"근면=부지런하고 성실함 / 태만=해야 할 일을 게을리함.","e":"근면하게 공부하는 친구와 달리, 태만하게 숙제를 미루는 동생이 있다."},{"w":"진지 ↔ 경박","m":"진지=태도가 무겁고 참됨 / 경박=가볍고 들뜸.","e":"진지한 표정으로 듣던 친구가 갑자기 경박한 농담을 해서 어색했어."},{"w":"순박 ↔ 교활","m":"순박=수수하고 순진함 / 교활=간사하고 꾀가 많음.","e":"순박한 시골 할머니와 달리 이야기 속 여우는 교활했어."},{"w":"단호 ↔ 우유부단","m":"단호=태도가 딱 잘라서 분명함 / 우유부단=맺고 끊음이 없음.","e":"단호하게 거절하는 사람과 달리, 그는 우유부단해서 결정을 못 내려."}],"q":[{"k":"mc","s":"‘해야 할 일을 게을리함’을 뜻하는 말은?","o":["경박","태만","교활","근면"],"a":1,"b":"태만","wi":1},{"k":"mc","s":"‘맺고 끊음이 없음’을 뜻하는 말은?","o":["단호","순박","근면","우유부단"],"a":3,"b":"우유부단","wi":4},{"k":"ox","s":"‘검소’는 꾸밈없이 수수하고 아끼는 것, ‘사치’는 함부로 쓰는 것이다 (O/X)","a":0,"wi":0,"fx":-1}],"tip":"검소↔사치, 근면↔태만, 진지↔경박, 순박↔교활, 단호↔우유부단이 짝이에요."},{"day":53,"part":4,"theme":"반의어 ② 상태·행동","words":[{"w":"상승 ↔ 하락","m":"상승=점점 위로 올라감 / 하락=점점 아래로 내려감.","e":"낮 동안 기온이 상승하다가 밤이 되자 하락했어."},{"w":"집결 ↔ 해산","m":"집결=한곳에 모임 / 해산=모이던 무리가 흩어짐.","e":"운동장에 집결한 뒤, 구호가 끝나자 해산했어."},{"w":"팽창 ↔ 수축","m":"팽창=부풀어 커짐 / 수축=오므라들어 작아짐.","e":"풍선은 바람이 들어가면 팽창하고, 바람이 빠지면 수축해."},{"w":"개방 ↔ 폐쇄","m":"개방=문을 열어 누구나 들어오게 함 / 폐쇄=닫아 버려 못 들어오게 함.","e":"도서관은 오전에 개방하고, 공사 중에는 폐쇄해."},{"w":"화해 ↔ 반목","m":"화해=서로 다시 사이좋게 됨 / 반목=서로 미워하고 다툼.","e":"친구와 화해한 뒤로 다시는 반목하지 않기로 했어."}],"q":[{"k":"mc","s":"‘모이던 무리가 흩어짐’을 뜻하는 말은?","o":["집결","팽창","해산","수축"],"a":2,"b":"해산","wi":1},{"k":"mc","s":"‘오므라들어 작아짐’을 뜻하는 말은?","o":["팽창","상승","수축","하락"],"a":2,"b":"수축","wi":2},{"k":"ox","s":"‘개방’은 문을 열어 누구나 들어오게 하는 것, ‘폐쇄’는 닫아 놓는 것이다 (O/X)","a":0,"wi":3,"fx":-1}],"tip":"상승↔하락, 집결↔해산, 팽창↔수축, 개방↔폐쇄, 화해↔반목이 짝이에요."},{"day":54,"part":4,"theme":"관용 표현 ①","words":[{"w":"손을 씻다","m":"나쁜 일을 그만두고 깨끗이 하다.","e":"그 친구는 거짓말을 하지 않기로 손을 씻었어.","tag":["비슷","그만두다"]},{"w":"발을 빼다","m":"관계하던 일에서 물러나다.","e":"다툼이 커지자 그는 조용히 발을 뺐어.","tag":["비슷","물러서다"]},{"w":"꼬리를 내리다","m":"기세가 꺾이어 순순히 굽히게 되다.","e":"선생님께 혼이 난 동생은 꼬리를 내리고 앉아 있었어.","tag":["비슷","기가 꺾이다"]},{"w":"날개 돋친 듯","m":"물건이 아주 빠르게 팔려 나가다.","e":"인기 상품은 가게에 들어오자마자 날개 돋친 듯 팔려 나갔어.","tag":["비슷","순식간에"]},{"w":"하늘의 별 따기","m":"아주 어렵거나 거의 불가능한 일.","e":"이 시험에서 만점을 받는 건 하늘의 별 따기야.","tag":["비슷","어렵다"]}],"q":[{"k":"mc","s":"‘관계하던 일에서 물러나다’라는 뜻의 관용 표현은?","o":["꼬리를 내리다","발을 빼다","손을 씻다","식은 죽 먹기"],"a":1,"b":"발을 빼다","wi":1},{"k":"mc","s":"아주 어렵거나 거의 불가능한 일을 이르는 관용 표현은?","o":["코가 납작해지다","식은 죽 먹기","하늘의 별 따기","날개 돋친 듯"],"a":2,"b":"하늘의 별 따기","wi":4},{"k":"ox","s":"‘손을 씻다’는 몹시 바쁘게 움직인다는 뜻이다 (O/X)","a":1,"wi":0,"fx":-1}],"tip":"손을 씻다는 나쁜 일을 그만둠, 발을 빼다는 일에서 물러남, 날개 돋친 듯은 빠른 판매예요."},{"day":55,"part":4,"theme":"관용 표현 ②","words":[{"w":"입에 침이 마르도록","m":"아주 많이 칭찬하거나 말을 하다.","e":"할머니는 내 요리를 입에 침이 마르도록 칭찬하셨어.","tag":["비슷","거듭 칭찬"]},{"w":"코가 납작해지다","m":"맞서다가 창피를 당하거나 기가 꺾이다.","e":"웃어른께 거짓말을 했다가 들통이 나서 코가 납작해졌어.","tag":["비슷","기가 꺾이다"]},{"w":"식은 죽 먹기","m":"아주 쉬운 일.","e":"수영을 잘하는 그에게 얕은 곳은 식은 죽 먹기였어.","tag":["비슷","누워서 떡 먹기"]},{"w":"목이 메다","m":"슬픔이나 감동으로 목이 막히다.","e":"상을 받고 엄마에게 고맙다고 말하는데 목이 메었어.","tag":["비슷","울컥하다"]},{"w":"눈에 넣어도 아프지 않다","m":"몹시 사랑스럽다.","e":"갓 태어난 조카는 눈에 넣어도 아프지 않을 만큼 예뻤어.","tag":["비슷","사랑스럽다"]}],"q":[{"k":"mc","s":"‘아주 많이 칭찬할 때’ 쓰는 관용 표현은?","o":["코가 납작해지다","식은 죽 먹기","입에 침이 마르도록","목이 메다"],"a":2,"b":"입에 침이 마르도록","wi":0},{"k":"mc","s":"‘슬픔이나 감동으로 말을 잇기 어렵다’는 뜻의 관용 표현은?","o":["손을 씻다","목이 메다","눈에 넣어도 아프지 않다","하늘의 별 따기"],"a":1,"b":"목이 메다","wi":3},{"k":"ox","s":"‘식은 죽 먹기’는 아주 쉬운 일을 이르는 표현이다 (O/X)","a":0,"wi":2,"fx":-1}],"tip":"입에 침이 마르도록은 거듭 칭찬, 코가 납작해지다는 기가 꺾임, 식은 죽 먹기는 쉬워요."},{"day":56,"part":4,"theme":"속담 ①","words":[{"w":"낮말은 새가 듣고 밤말은 쥐가 듣는다","m":"아무도 모르게 하는 말도 결국 새어 나간다.","e":"낮말은 새가 듣고 밤말은 쥐가 듣는다고, 남 욕은 하지 마.","tag":["비슷","벽에도 귀가 있다"]},{"w":"돌다리도 두들겨 보고 건너라","m":"아무리 잘 아는 일이라도 다시 한번 살펴라.","e":"돌다리도 두들겨 보고 건너라니 답안지도 꼼꼼히 확인하자.","tag":["비슷","신중하게"]},{"w":"가랑비에 옷 젖는 줄 모른다","m":"작은 일도 쌓이면 크게 변한다.","e":"용돈을 조금씩 쓰다 보면 가랑비에 옷 젖는 줄 모른다고 하잖아.","tag":["비슷","티끌 모아 태산"]},{"w":"빈 수레가 요란하다","m":"실속 없는 사람이 더 떠드는 법이다.","e":"빈 수레가 요란하다더니, 아는 체만 하던 그는 실력이 없었어.","tag":["비슷","허세"]},{"w":"가지 많은 나무에 바람 잘 날 없다","m":"자녀가 많은 부모의 걱정이 끊이지 않는다.","e":"가지 많은 나무에 바람 잘 날 없다고, 동생이 셋이라 엄마 걱정이 많으시대.","tag":["비슷","부모 걱정"]}],"q":[{"k":"mc","s":"아무도 모르게 한 말도 결국 새어 나간다는 뜻의 속담은?","o":["가랑비에 옷 젖는 줄 모른다","낮말은 새가 듣고 밤말은 쥐가 듣는다","빈 수레가 요란하다","돌다리도 두들겨 보고 건너라"],"a":1,"b":"낮말은 새가 듣고 밤말은 쥐가 듣는다","wi":0},{"k":"mc","s":"아무리 잘 아는 일이라도 다시 한번 살펴보라는 뜻의 속담은?","o":["하늘은 스스로 돕는 자를 돕는다","원숭이도 나무에서 떨어진다","소 잃고 외양간 고친다","돌다리도 두들겨 보고 건너라"],"a":3,"b":"돌다리도 두들겨 보고 건너라","wi":1},{"k":"ox","s":"‘빈 수레가 요란하다’는 실력이 좋은 사람이 더 떠들기 쉽다는 뜻이다 (O/X)","a":1,"wi":3,"fx":-1}],"tip":"빈 수레가 요란하다는 실속 없는 사람이 더 떠든다는 뜻, 가랑비는 작은 일이 쌓임이에요."},{"day":57,"part":4,"theme":"속담 ②","words":[{"w":"하늘은 스스로 돕는 자를 돕는다","m":"스스로 힘써 노력하는 사람이 성공한다.","e":"하늘은 스스로 돕는 자를 돕는다고, 나부터 먼저 포기하지 말자.","tag":["비슷","노력"]},{"w":"원숭이도 나무에서 떨어진다","m":"아무리 잘하는 사람도 실수할 때가 있다.","e":"원숭이도 나무에서 떨어진다고, 잘한다고 방심하면 안 돼.","tag":["비슷","실수"]},{"w":"소 잃고 외양간 고친다","m":"일이 벌어진 뒤에야 손쓴다.","e":"소 잃고 외양간 고친다더니 시험이 끝나고 나서야 공부를 시작했어.","tag":["비슷","뒤늦음"]},{"w":"고래 싸움에 새우 등 터진다","m":"힘센 둘의 다툼에 약한 쪽이 피해를 본다.","e":"고래 싸움에 새우 등 터진다고, 큰 다툼에 작은 가게가 울상을 지었어.","tag":["비슷","약한 자 피해"]},{"w":"웃는 얼굴에 침 못 뱉는다","m":"웃으며 대하는 사람에게는 화를 내기 어렵다.","e":"웃는 얼굴에 침 못 뱉는다고, 친절한 아저씨께 화를 낼 수 없었어.","tag":["비슷","화 못 냄"]}],"q":[{"k":"mc","s":"‘아무리 잘하는 사람도 실수할 때가 있다’는 뜻의 속담은?","o":["웃는 얼굴에 침 못 뱉는다","원숭이도 나무에서 떨어진다","빈 수레가 요란하다","하늘은 스스로 돕는 자를 돕는다"],"a":1,"b":"원숭이도 나무에서 떨어진다","wi":1},{"k":"mc","s":"‘힘센 둘의 다툼에 약한 쪽이 피해를 본다’는 뜻의 속담은?","o":["돌다리도 두들겨 보고 건너라","고래 싸움에 새우 등 터진다","웃는 얼굴에 침 못 뱉는다","소 잃고 외양간 고친다"],"a":1,"b":"고래 싸움에 새우 등 터진다","wi":3},{"k":"ox","s":"‘소 잃고 외양간 고친다’는 일이 벌어진 뒤에야 손쓴다는 뜻이다 (O/X)","a":0,"wi":2,"fx":-1}],"tip":"원숭이도 나무에서 떨어진다는 잘하는 사람도 실수함, 웃는 얼굴은 화를 못 냄이에요."},{"day":58,"part":4,"theme":"사자성어 ①","words":[{"w":"역지사지","m":"입장을 바꾸어 서로의 처지를 헤아림.","e":"역지사지의 마음으로 친구의 입장을 생각해 봤어.","tag":["비슷","처지 바꾸기"]},{"w":"이심전심","m":"말을 하지 않아도 마음이 서로 통함.","e":"둘이 눈만 마주쳐도 이심전심으로 통했어.","tag":["비슷","마음이 통함"]},{"w":"견물생심","m":"물건을 보면 갖고 싶은 마음이 생김.","e":"견물생심이라고 예쁜 필통을 보니 눈을 뗄 수 없었어.","tag":["비슷","욕심"]},{"w":"새옹지마","m":"좋고 나쁜 일이 한때의 일로 정해지지 않는다.","e":"시험을 망쳤다고 낙담하지 마. 새옹지마라는 말도 있잖아."},{"w":"온고지신","m":"옛것을 익혀 새것을 안다.","e":"온고지신의 자세로 옛이야기를 오늘의 교훈으로 삼았어.","tag":["비슷","옛것 배우기"]}],"q":[{"k":"mc","s":"‘물건을 보면 갖고 싶은 마음이 생김’을 뜻하는 사자성어는?","o":["이심전심","역지사지","견물생심","온고지신"],"a":2,"b":"견물생심","wi":2},{"k":"mc","s":"‘입장을 바꾸어 서로의 처지를 헤아림’을 뜻하는 사자성어는?","o":["새옹지마","견물생심","이심전심","역지사지"],"a":3,"b":"역지사지","wi":0},{"k":"ox","s":"‘이심전심’은 말을 많이 해야 마음이 통한다는 뜻이다 (O/X)","a":1,"wi":1,"fx":-1}],"tip":"이심전심은 말 없이 마음이 통함, 새옹지마는 좋고 나쁜 일이 오르내림이에요."},{"day":59,"part":4,"theme":"사자성어 ②","words":[{"w":"형설지공","m":"어려운 속에서도 부지런히 공부한 공로.","e":"형설지공으로 공부한 끝에 꿈을 이루었어.","tag":["비슷","고생하며 공부"]},{"w":"주경야독","m":"낮에는 일하고 밤에는 공부함.","e":"옛사람들은 주경야독하며 학문을 익혔어.","tag":["비슷","틈틈이 공부"]},{"w":"와신상담","m":"원수를 갚거나 뜻을 이루려고 괴로움을 참고 견딤.","e":"와신상담의 마음으로 힘든 훈련을 견뎌 냈어.","tag":["비슷","참고 견딤"]},{"w":"자업자득","m":"자기가 한 일의 결과를 자기가 받음.","e":"숙제를 안 한 벌은 자업자득이야.","tag":["비슷","제 버릇"]},{"w":"과유불급","m":"지나침은 모자람과 같다.","e":"운동도 과유불급이라 무리하면 몸을 다쳐.","tag":["비슷","적당히"]}],"q":[{"k":"mc","s":"‘낮에는 일하고 밤에는 공부함’을 뜻하는 사자성어는?","o":["와신상담","주경야독","과유불급","형설지공"],"a":1,"b":"주경야독","wi":1},{"k":"mc","s":"‘지나침은 모자람과 같다’를 뜻하는 사자성어는?","o":["전화위복","형설지공","자업자득","과유불급"],"a":3,"b":"과유불급","wi":4},{"k":"ox","s":"‘자업자득’은 자기가 한 일의 결과를 자기가 받는다는 뜻이다 (O/X)","a":0,"wi":3,"fx":-1}],"tip":"형설지공은 어려움 속에서도 공부한 공로, 주경야독은 낮에 일하고 밤에 공부함이에요."},{"day":60,"part":4,"theme":"사자성어 ③","words":[{"w":"동상이몽","m":"겉으로는 함께하는 듯하나 속마음은 다름.","e":"두 친구는 함께 웃으면서도 동상이몽이라 생각이 달랐어.","tag":["비슷","생각이 다름"]},{"w":"오합지졸","m":"규칙 없이 모인 어중간한 무리.","e":"규칙도 없이 모인 오합지졸이라서 아무것도 해내지 못했어.","tag":["비슷","어중간한 무리"]},{"w":"부화뇌동","m":"자기 생각 없이 남의 말에 따라 움직임.","e":"부화뇌동하지 말고 자기 생각을 분명히 말해 봐.","tag":["비슷","무작정 따라감"]},{"w":"백발백중","m":"쏠 때마다 다 맞음, 반드시 이룸.","e":"그 양궁 선수는 백발백중으로 과녁을 맞혔어.","tag":["비슷","틀림없음"]},{"w":"전화위복","m":"나쁜 일이 바뀌어 좋은 일이 됨.","e":"부상을 입었지만 재활을 열심히 해서 전화위복의 기회로 삼았어.","tag":["비슷","고생 끝 행복"]}],"q":[{"k":"mc","s":"‘자기 생각 없이 남의 말에 따라 움직임’을 뜻하는 사자성어는?","o":["동상이몽","전화위복","부화뇌동","오합지졸"],"a":2,"b":"부화뇌동","wi":2},{"k":"mc","s":"‘나쁜 일이 바뀌어 좋은 일이 됨’을 뜻하는 사자성어는?","o":["오합지졸","백발백중","동상이몽","전화위복"],"a":3,"b":"전화위복","wi":4},{"k":"ox","s":"‘백발백중’은 쏠 때마다 하나도 맞히지 못한다는 뜻이다 (O/X)","a":1,"wi":3,"fx":-1}],"tip":"동상이몽은 속마음이 다름, 오합지졸은 어중간한 무리, 전화위복은 나쁜 일이 좋게 바뀜이에요."}];
+  const PARTS = {"1":{"title":"감정 · 태도 · 성격","range":"Day 01–15"},"2":{"title":"행동 · 상황 · 정도","range":"Day 16–30"},"3":{"title":"필수 교과 한자어","range":"Day 31–45"},"4":{"title":"헷갈리는 말 · 관용 · 사자성어","range":"Day 46–60"}};
+  const BOOK_URL = 'https://blog.naver.com/narcoticsh';   // 인쇄용 77쪽 PDF 교재 링크 (크몽 승인 후 교체 가능)
+  const TOTAL = 60;
+  const CIRCLED = ['①','②','③','④','⑤'];
+
+  /* ---------------- 저장소 ----------------
+     학년별 고유 키 하나에 JSON으로 저장한다.
+     sulsul_vocab_g6_state_v1 = { v:1, grade:6, done:[...], learned:[...], wrong:[...], wq:[...] }
+       done    : 완료한 Day 번호 (1~60)
+       learned : 익힌 낱말       "d01_1" = Day 1의 1번 낱말
+       wrong   : 오답 노트 낱말  "d01_1" = Day 1의 1번 낱말
+       wq      : 틀린 문제       "d01_1" = Day 1의 1번 문제 (틀린 문제만 다시 풀기용)
+     같은 github.io 주소에 초6·초1 페이지가 올라가도 키가 달라 기록이 섞이지 않는다. */
+  const STATE_KEY = 'sulsul_vocab_g6_state_v1';
+  const store = {
+    get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } },
+    set(k, v){ try{ localStorage.setItem(k, v); }catch(e){} },
+    remove(k){ try{ localStorage.removeItem(k); }catch(e){} }
+  };
+  const done = new Set();      // day numbers
+  const learned = new Set();   // "d01_1"
+  const wrong = new Set();     // "d01_1" (낱말)
+  const wrongQ = new Set();    // "d01_1" (문제)
+
+  const cmpId = (a, b) => {
+    const A = /^d(\d+)_(\d+)$/.exec(a), B = /^d(\d+)_(\d+)$/.exec(b);
+    return (A ? +A[1] : 0) - (B ? +B[1] : 0) || (A ? +A[2] : 0) - (B ? +B[2] : 0);
+  };
+
+  function loadState(){
+    done.clear(); learned.clear(); wrong.clear(); wrongQ.clear();
+    let raw = null;
+    try{ raw = JSON.parse(store.get(STATE_KEY) || 'null'); }catch(e){ raw = null; }
+    if(!raw || typeof raw !== 'object') return;
+    (raw.done || []).forEach(x => { const n = parseInt(x, 10); if(n >= 1 && n <= TOTAL) done.add(n); });
+    (raw.learned || []).forEach(id => { if(/^d\d{2}_[1-5]$/.test(id)) learned.add(id); });
+    (raw.wrong || []).forEach(id => { if(/^d\d{2}_[1-5]$/.test(id)) wrong.add(id); });
+    (raw.wq || []).forEach(id => { if(/^d\d{2}_[1-3]$/.test(id)) wrongQ.add(id); });
+  }
+
+  function saveState(){
+    store.set(STATE_KEY, JSON.stringify({
+      v: 1, grade: 6,
+      done: Array.from(done).sort((a, b) => a - b),
+      learned: Array.from(learned).sort(cmpId),
+      wrong: Array.from(wrong).sort(cmpId),
+      wq: Array.from(wrongQ).sort(cmpId)
+    }));
+  }
+
+  function resetAll(){
+    done.clear(); learned.clear(); wrong.clear(); wrongQ.clear();
+    S.noteRevealed.clear();
+    S.mode = 'day'; S.view = 'home'; S.tab = 'cards'; S.day = 1; S.card = 0;
+    S.quiz = { idx:0, answers:[null, null, null] };
+    S.quizItems = []; S.result = false; S.justStamped = false;
+    store.remove(STATE_KEY);
+    render({ top:true });
+  }
+
+  const pad2 = n => String(n).padStart(2, '0');
+  const idOf = (day, wordIdx) => 'd' + pad2(day) + '_' + (wordIdx + 1);
+  const qidOf = (day, qi) => 'd' + pad2(day) + '_' + (qi + 1);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const icon = (name, cls) => '<svg class="ic' + (cls ? ' ' + cls : '') + '" aria-hidden="true"><use href="#i-' + name + '"></use></svg>';
+
+  /* ---------------- 퀴즈 만들기 ----------------
+     v2 데이터: Day마다 4지선다 2문항(빈칸에 들어가는 활용형 보기) + O/X 1문항.
+     보기 순서와 정답 번호, 겨냥 낱말(wordIdx)은 데이터에 확정돼 있다. */
+  function buildQuiz(day){
+    return day.q.map((item, qi) => {
+      const base = { d: day.day, qi: qi, qid: qidOf(day.day, qi) };
+      if(item.k === 'ox'){
+        const stem = item.s.replace(/\s*\(O\/X\)\s*$/g, '').trim();
+        return Object.assign(base, {
+          kind:'ox', stem,
+          options:[{mark:'O', text:'맞아요'}, {mark:'X', text:'아니에요'}],
+          correct: item.a, ansText: item.a === 0 ? 'O' : 'X',
+          wordIdx: item.wi, fixIdx: (item.fx == null ? -1 : item.fx)
+        });
+      }
+      return Object.assign(base, {
+        kind:'mc', stem: item.s,
+        options: item.o.map((t, i) => ({ mark: CIRCLED[i], text: t })),
+        correct: item.a, ansText: item.o[item.a], base: item.b || '',
+        wordIdx: item.wi
+      });
+    });
+  }
+
+  /* ---------------- 상태 ---------------- */
+  const S = {
+    view:'home',        // home | day | note
+    mode:'day',         // day | wrong (틀린 문제만 다시 풀기)
+    tab:'cards',        // cards | quiz
+    day:1,
+    card:0,
+    cardAnim:'',
+    quiz:{ idx:0, answers:[null, null, null] },
+    quizItems:[],
+    wrongDeck:null,
+    result:false,
+    justStamped:false,
+    noteRevealed:new Set()
+  };
+
+  const viewEl = document.getElementById('view');
+  const tabbarEl = document.getElementById('tabbar');
+  const tabHomeEl = document.getElementById('tab-home');
+  const tabNoteEl = document.getElementById('tab-note');
+  const badgeEl = document.getElementById('note-badge');
+  const modalEl = document.getElementById('modal');
+
+  const learnedInDay = day => day.words.reduce((n, _, i) => n + (learned.has(idOf(day.day, i)) ? 1 : 0), 0);
+  const answeredInDay = q => q.answers.reduce((n, a) => n + (a ? 1 : 0), 0);
+
+  /* ---------------- 홈 ---------------- */
+  function renderHome(){
+    const doneCount = done.size;
+    const pct = Math.round(doneCount / TOTAL * 100);
+    const nextDay = DAYS.find(d => !done.has(d.day)) || null;
+    const todayWord = DAYS.map(d => d.words.filter((_, i) => !learned.has(idOf(d.day, i))).length).reduce((a, b) => a + b, 0);
+
+    let todayHtml;
+    if(nextDay){
+      const d = nextDay;
+      todayHtml = '<section class="today" data-part="' + d.part + '">' +
+        '<span class="today-kicker">오늘 할 공부</span>' +
+        '<div class="today-day">Day ' + pad2(d.day) + '</div>' +
+        '<div class="today-theme">' + esc(d.theme) + '</div>' +
+        '<p class="today-sub">Part ' + d.part + ' · 낱말 5개 · 퀴즈 3문제</p>' +
+        '<button class="btn-primary wide" data-act="open-day" data-day="' + d.day + '">' +
+          icon('play') + ' Day ' + pad2(d.day) + ' 시작하기</button>' +
+      '</section>';
+    } else {
+      todayHtml = '<section class="today" data-part="4">' +
+        '<span class="today-kicker">60일 완주!</span>' +
+        '<div class="today-day">별 ' + doneCount + '개를 모았어요</div>' +
+        '<div class="today-theme">마지막 날까지 해냈어요!</div>' +
+        '<p class="today-sub">틀린 낱말을 복습하거나 좋아하는 Day를 다시 골라도 좋아요.</p>' +
+        (wrong.size
+          ? '<button class="btn-primary wide" data-act="go-note">' + icon('note') + ' 틀린 낱말 복습하기</button>'
+          : '<button class="btn-primary wide" data-act="open-day" data-day="60">' + icon('play') + ' Day 60 다시 보기</button>') +
+      '</section>';
+    }
+
+    let partsHtml = '';
+    for(let p = 1; p <= 4; p++){
+      const meta = PARTS[p];
+      const days = DAYS.filter(d => d.part === p);
+      const pDone = days.reduce((n, d) => n + (done.has(d.day) ? 1 : 0), 0);
+      const tiles = days.map(d => {
+        const isDone = done.has(d.day);
+        const isCur = nextDay && nextDay.day === d.day;
+        const mark = isDone
+          ? '<svg class="dt-star" aria-hidden="true"><use href="#i-star"></use></svg>'
+          : (isCur ? '<span class="dt-today">오늘</span>' : '<span class="dt-dot"></span>');
+        const label = 'Day ' + pad2(d.day) + ' ' + d.theme + (isDone ? ', 완료' : (isCur ? ', 오늘 할 공부' : ''));
+        return '<button class="day-tile' + (isDone ? ' done' : '') + (isCur ? ' current' : '') + '"' +
+          ' data-act="open-day" data-day="' + d.day + '" aria-label="' + esc(label) + '">' +
+          '<span class="dt-num">' + pad2(d.day) + '</span>' +
+          '<span class="dt-mark">' + mark + '</span>' +
+        '</button>';
+      }).join('');
+      partsHtml += '<section class="part" data-part="' + p + '">' +
+        '<header class="part-head">' +
+          '<span class="part-tag">Part ' + p + '</span>' +
+          '<div class="part-title-wrap"><h2>' + esc(meta.title) + '</h2><p>' + esc(meta.range) + '</p></div>' +
+          '<span class="part-count"><b>' + pDone + '</b>/15</span>' +
+        '</header>' +
+        '<div class="part-bar"><i style="width:' + Math.round(pDone / 15 * 100) + '%"></i></div>' +
+        '<div class="day-grid">' + tiles + '</div>' +
+      '</section>';
+    }
+
+    return '<div class="home">' +
+      '<section class="hero">' +
+        '<div class="hero-top">' +
+          '<div class="hero-copy">' +
+            '<span class="hero-eyebrow">초6 · 60일 완성</span>' +
+            '<h1 class="hero-title">핵심 어휘<br><em>복습 퀴즈</em></h1>' +
+            '<p class="hero-sub">하루 5낱말 · 3문제로 60일 완주</p>' +
+          '</div>' +
+          '<div class="hero-ring" style="--p:' + pct + '" role="img" aria-label="60일 중 ' + doneCount + '일 완료">' +
+            '<div class="hero-ring-in"><b>' + doneCount + '<small>/60</small></b><span>완료한 날</span></div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="hero-stats">' +
+          '<span class="hero-stat">' + icon('star') + '<span>모은 별 <b>' + doneCount + '</b>개</span></span>' +
+          '<span class="hero-stat">' + icon('book', 'book') + '<span>익힌 낱말 <b>' + (300 - todayWord) + '</b>/300</span></span>' +
+          '<span class="hero-stat">' + icon('check') + '<span>복습 문항 <b>180</b></span></span>' +
+        '</div>' +
+      '</section>' +
+      todayHtml +
+      wrongCtaHtml() +
+      '<div class="parts">' + partsHtml + '</div>' +
+      '<div class="home-book">' +
+        '<a class="btn-book" id="book-link" href="' + BOOK_URL + '" target="_blank" rel="noopener">📖 인쇄용 77쪽 PDF 교재 보러 가기</a>' +
+        '<p class="home-book-sub">종이로 풀고 싶을 때 눌러 보세요 · 새 창에서 열려요</p>' +
+      '</div>' +
+      '<div class="home-reset">' +
+        '<button class="btn-reset" data-act="reset-all">' + icon('refresh') + ' 처음부터 다시 풀기</button>' +
+      '</div>' +
+      '<p class="home-foot">엄마표 학습 자료실 · 술술 풀리는 한자</p>' +
+    '</div>';
+  }
+
+  function wrongCtaHtml(){
+    const n = buildWrongItems().length;
+    if(!n) return '';
+    return '<div class="home-wrong">' +
+      '<button class="btn-mint wide" data-act="wrong-quiz">' + icon('note') + ' 틀린 문제만 다시 풀기 (' + n + '문제)</button>' +
+    '</div>';
+  }
+
+  /* ---------------- Day 화면 ---------------- */
+  function renderCards(day){
+    const idx = S.card;
+    const w = day.words[idx];
+    const isL = learned.has(idOf(day.day, idx));
+    const dots = day.words.map((_, i) => {
+      const cls = i === idx ? 'on' : (learned.has(idOf(day.day, i)) ? 'ok' : '');
+      return '<span class="dot ' + cls + '"></span>';
+    }).join('');
+    return '<section class="stage" data-part="' + day.part + '">' +
+      '<article class="word-card' + (S.cardAnim ? ' ' + S.cardAnim : '') + '">' +
+        '<div class="wc-head">' +
+          '<span class="wc-count">낱말 ' + (idx + 1) + ' / 5</span>' +
+          '<span class="wc-tag">' + esc(day.theme) + '</span>' +
+        '</div>' +
+        '<h2 class="wc-word">' + esc(w.w) + '</h2>' +
+        (w.h ? '<div class="wc-hanja"><span>' + esc(w.h) + '</span>' + (w.n ? '<small>' + esc(w.n) + '</small>' : '') + '</div>' : '') +
+        (w.tag ? '<div class="wc-tags">' + tagBadgeHtml(w) + '</div>' : '') +
+        '<div class="wc-block mean"><span class="wc-lbl">뜻</span><p>' + esc(w.m) + '</p></div>' +
+        '<div class="wc-block ex"><span class="wc-lbl">예문</span><p>' + esc(w.e) + '</p></div>' +
+        '<button class="learn-btn' + (isL ? ' on' : '') + '" data-act="toggle-learn" aria-pressed="' + isL + '">' +
+          icon('check') + '<span>' + (isL ? '익혔어요!' : '익혔어요') + '</span>' +
+        '</button>' +
+      '</article>' +
+    '</section>' +
+    '<div class="pager">' +
+      '<button class="pg-btn" data-act="card-prev" aria-label="이전 낱말"' + (idx === 0 ? ' disabled' : '') + '>' + icon('chev-l') + '</button>' +
+      '<div class="dots" aria-hidden="true">' + dots + '</div>' +
+      '<button class="pg-btn" data-act="card-next" aria-label="다음 낱말"' + (idx === 4 ? ' disabled' : '') + '>' + icon('chev-r') + '</button>' +
+    '</div>' +
+    '<button class="btn-primary wide to-quiz" data-act="day-tab" data-tab="quiz">퀴즈 3문제 풀기 ' + icon('arrow') + '</button>';
+  }
+
+  function tagBadgeHtml(w, cls){
+    if(!w.tag) return '';
+    const kind = w.tag[0], word = w.tag[1];
+    const opp = kind === '반대';
+    return '<span class="' + (cls || 'wc-tagbd') + (opp ? ' opp' : '') + '"' +
+      ' aria-label="' + (opp ? '반대말 ' : '비슷한 말 ') + esc(word) + '">' +
+      '<i>' + esc(kind) + '</i>' + esc(word) + '</span>';
+  }
+
+  function blankHtml(stem){
+    return esc(stem).replace(/\(\s{2,}\)/g, '<span class="blank" aria-label="빈칸"></span>');
+  }
+
+  function renderQuiz(){
+    const qi = S.quiz.idx;
+    const it = S.quizItems[qi];
+    if(!it) return '';
+    const day = DAYS[(it.d || S.day) - 1];
+    const ans = S.quiz.answers[qi];
+    const selected = ans ? ans.choice : -1;
+    const answered = !!ans;
+    const options = it.kind === 'ox' ? it.options.map((o, i) => {
+      let cls = '';
+      if(answered){
+        if(i === it.correct) cls = 'correct';
+        else if(i === selected) cls = 'wrong';
+      }
+      return '<button class="ox-btn ' + cls + '" data-act="answer" data-i="' + i + '"' + (answered ? ' disabled' : '') +
+        ' aria-label="' + (o.mark === 'O' ? '맞아요' : '아니에요') + '">' +
+        '<span class="ox-glyph">' + o.mark + '</span>' +
+        '<span class="ox-cap">' + o.text + '</span>' +
+        (answered && i === it.correct ? '<span class="opt-flag">' + icon('check') + '</span>' : '') +
+      '</button>';
+    }).join('') : '';
+    const optionsHtml = it.kind === 'ox'
+      ? '<div class="ox-row">' + options + '</div>'
+      : '<div class="opts">' + it.options.map((o, i) => {
+          let cls = '';
+          if(answered){
+            if(i === it.correct) cls = 'correct';
+            else if(i === selected) cls = 'wrong';
+          }
+          return '<button class="opt ' + cls + '" data-act="answer" data-i="' + i + '"' + (answered ? ' disabled' : '') + '>' +
+            '<span class="opt-mark">' + o.mark + '</span>' +
+            '<span class="opt-text">' + esc(o.text) + '</span>' +
+            (answered && i === it.correct ? '<span class="opt-flag">' + icon('check') + '</span>' : '') +
+            (answered && i === selected && i !== it.correct ? '<span class="opt-flag x">✕</span>' : '') +
+          '</button>';
+        }).join('') + '</div>';
+
+    const typeLabel = it.kind === 'mc' ? '빈칸에 알맞은 말 고르기' : 'O · X';
+    let fbHtml = '';
+    if(answered){
+      const w = day.words[it.wordIdx] || day.words[0];
+      const isBad = !ans.ok;
+      let ansLine = esc(it.ansText);
+      if(it.kind === 'mc' && it.base && it.base !== it.ansText)
+        ansLine += ' <small>(기본형 ' + esc(it.base) + ')</small>';
+      let wordLines = '';
+      if(it.kind === 'ox'){
+        wordLines = '<p class="fb-word"><b>' + esc(w.w) + '</b> ' + esc(w.m) + '</p>';
+        if(it.fixIdx >= 0 && it.fixIdx !== it.wordIdx){
+          const fx = day.words[it.fixIdx];
+          if(fx) wordLines += '<p class="fb-word"><b>' + esc(fx.w) + '</b> ' + esc(fx.m) + '</p>';
+        }
+      } else {
+        wordLines = '<p class="fb-word"><b>' + esc(w.w) + '</b> ' + esc(w.m) + '</p>' +
+          (w.tag ? '<div class="fb-tags">' + tagBadgeHtml(w, 'fb-tag') + '</div>' : '');
+      }
+      fbHtml = '<div class="fb ' + (isBad ? 'bad' : 'ok') + '" id="fb" role="status">' +
+        '<div class="fb-top"><span class="fb-badge">' + (isBad ? '오답' : '정답') + '</span>' +
+          '<b class="fb-title">' + (isBad ? '아쉬워요!' : '정확해요!') + '</b></div>' +
+        '<p class="fb-ans"><span>정답</span>' + ansLine + '</p>' +
+        wordLines +
+        '<p class="fb-tip"><span>한 줄 팁</span>' + esc(day.tip) + '</p>' +
+        (isBad
+          ? '<p class="fb-save">‘' + esc(w.w) + '’ — 오답 노트에 담아 둘게요.</p>'
+          : (ans.cleared ? '<p class="fb-save good">맞혔어요! 이 문제는 오답 목록에서 정리했어요.</p>' : '')) +
+        '<button class="btn-primary wide" data-act="quiz-next">' + (qi === S.quizItems.length - 1 ? '결과 보기' : '다음 문제') + ' ' + icon('arrow') + '</button>' +
+      '</div>';
+    }
+
+    const pips = S.quizItems.map((_, i) => {
+      const a = S.quiz.answers[i];
+      const cls = a ? (a.ok ? 'ok' : 'bad') : (i === qi ? 'on' : '');
+      return '<i class="' + cls + '"></i>';
+    }).join('');
+
+    return '<section class="quiz">' +
+      '<div class="quiz-meta"><span class="q-count">문제 ' + (qi + 1) + ' / ' + S.quizItems.length + '</span><div class="q-pips" aria-hidden="true">' + pips + '</div></div>' +
+      '<article class="q-card">' +
+        '<span class="q-type">' + typeLabel + '</span>' +
+        '<h2 class="q-text">' + blankHtml(it.stem) + '</h2>' +
+        optionsHtml +
+      '</article>' +
+      fbHtml +
+    '</section>';
+  }
+
+  function renderResult(day){
+    const answers = S.quiz.answers;
+    const score = answers.reduce((n, a) => n + (a && a.ok ? 1 : 0), 0);
+    const uniqWrong = [];
+    answers.forEach((a, i) => {
+      if(a && !a.ok){
+        const id = idOf(day.day, S.quizItems[i].wordIdx);
+        if(!uniqWrong.includes(id)) uniqWrong.push(id);
+      }
+    });
+    const msg = score === 3 ? '세 문제 모두 맞혔어요. 오늘 별을 꽉 채웠어요!'
+      : score === 2 ? '잘했어요! 틀린 낱말 하나만 다시 보면 완벽해요.'
+      : score === 1 ? '한 걸음 나아갔어요. 틀린 낱말을 오답 노트에서 다시 봐요.'
+      : '괜찮아요! 틀린 낱말은 오답 노트에서 다시 보면 돼요.';
+    return '<section class="result" data-part="' + day.part + '">' +
+      '<div class="stamp-big' + (S.justStamped ? ' land' : '') + '">' + icon('star') + '</div>' +
+      '<h2 class="result-title">Day ' + pad2(day.day) + ' 완료!</h2>' +
+      '<p class="result-score"><b>' + score + '</b> / 3 문제 맞혔어요</p>' +
+      '<p class="result-msg">' + msg + '</p>' +
+      '<div class="result-tip"><span>오늘의 한 줄 팁</span><p>' + esc(day.tip) + '</p></div>' +
+      '<div class="result-actions">' +
+        (uniqWrong.length ? '<button class="btn-mint wide" data-act="go-note">틀린 낱말 다시 보기 (' + uniqWrong.length + ')</button>' : '') +
+        '<button class="btn-primary wide" data-act="go-home">홈으로</button>' +
+        '<button class="btn-ghost" data-act="retry-quiz">퀴즈 다시 풀기</button>' +
+      '</div>' +
+    '</section>';
+  }
+
+  function renderWrongResult(){
+    const total = S.quizItems.length;
+    const score = S.quiz.answers.reduce((n, a) => n + (a && a.ok ? 1 : 0), 0);
+    const left = buildWrongItems().length;
+    const curDay = DAYS[(S.quizItems[total - 1] && S.quizItems[total - 1].d ? S.quizItems[total - 1].d : S.day) - 1];
+    const msg = left === 0 ? '틀린 문제를 모두 맞혔어요. 오답 노트를 깨끗이 비웠어요!'
+      : score === total ? '이번 회차 문제는 모두 맞혔어요!'
+      : '맞힌 문제는 오답 목록에서 정리했어요. 아직 ' + left + '문제가 남아 있어요.';
+    return '<section class="result" data-part="' + curDay.part + '">' +
+      '<div class="stamp-big' + (S.justStamped ? ' land' : '') + '">' + icon('star') + '</div>' +
+      '<h2 class="result-title">틀린 문제 ' + score + ' / ' + total + ' 맞혔어요</h2>' +
+      '<p class="result-msg">' + msg + '</p>' +
+      '<div class="result-actions">' +
+        (left ? '<button class="btn-mint wide" data-act="wrong-quiz">틀린 문제 한 번 더 (' + left + '문제)</button>' : '') +
+        '<button class="btn-primary wide" data-act="go-note">오답 노트 보기</button>' +
+        '<button class="btn-ghost" data-act="go-home">홈으로</button>' +
+      '</div>' +
+    '</section>';
+  }
+
+  function renderDay(){
+    const day = DAYS[S.day - 1];
+    if(S.mode === 'wrong'){
+      const cur = S.quizItems[S.quiz.idx] || S.quizItems[S.quizItems.length - 1];
+      const curDay = DAYS[(cur && cur.d ? cur.d : S.day) - 1];
+      const wbody = S.result ? renderWrongResult() : renderQuiz();
+      return '<div data-part="' + curDay.part + '">' +
+        '<header class="day-head">' +
+          '<button class="icon-btn" data-act="go-home" aria-label="홈으로">' + icon('chev-l') + '</button>' +
+          '<div class="day-head-mid"><b>틀린 문제 다시 풀기</b><span>' + (S.result ? '이번 회차 결과' : 'Day ' + pad2(curDay.day) + ' · ' + esc(curDay.theme)) + '</span></div>' +
+          '<span class="day-part">' + S.quizItems.length + '문제</span>' +
+        '</header>' +
+        wbody +
+      '</div>';
+    }
+    let body;
+    if(S.tab === 'cards') body = renderCards(day);
+    else if(S.result) body = renderResult(day);
+    else body = renderQuiz();
+    return '<div data-part="' + day.part + '">' +
+      '<header class="day-head">' +
+        '<button class="icon-btn" data-act="go-home" aria-label="홈으로">' + icon('chev-l') + '</button>' +
+        '<div class="day-head-mid"><b>Day ' + pad2(day.day) + '</b><span>' + esc(day.theme) + '</span></div>' +
+        '<span class="day-part">Part ' + day.part + '</span>' +
+      '</header>' +
+      '<div class="seg" role="tablist" aria-label="공부 단계">' +
+        '<button class="seg-btn' + (S.tab === 'cards' ? ' active' : '') + '" data-act="day-tab" data-tab="cards" role="tab" aria-selected="' + (S.tab === 'cards') + '">낱말 카드 <span>' + learnedInDay(day) + '/5</span></button>' +
+        '<button class="seg-btn' + (S.tab === 'quiz' ? ' active' : '') + '" data-act="day-tab" data-tab="quiz" role="tab" aria-selected="' + (S.tab === 'quiz') + '">퀴즈 <span>' + answeredInDay(S.quiz) + '/3</span></button>' +
+      '</div>' +
+      body +
+    '</div>';
+  }
+
+  /* ---------------- 오답 노트 ---------------- */
+  function parseId(id){
+    const m = /^d(\d+)_(\d)$/.exec(id);
+    return m ? [parseInt(m[1], 10), parseInt(m[2], 10)] : [0, 0];
+  }
+  function renderNote(){
+    const ids = Array.from(wrong).sort((a, b) => {
+      const A = parseId(a), B = parseId(b);
+      return A[0] - B[0] || A[1] - B[1];
+    });
+    let list = '';
+    for(const id of ids){
+      const pr = parseId(id);
+      const day = DAYS[pr[0] - 1];
+      if(!day) continue;
+      const w = day.words[pr[1] - 1];
+      if(!w) continue;
+      const open = S.noteRevealed.has(id);
+      list += '<article class="rev-card" data-part="' + day.part + '">' +
+        '<div class="rc-top"><span class="rc-day">Day ' + pad2(day.day) + '</span><span class="rc-theme">' + esc(day.theme) + '</span></div>' +
+        '<h2 class="rc-word">' + esc(w.w) + '</h2>' +
+        '<div class="rc-body"' + (open ? '' : ' hidden') + '>' +
+          '<p class="rc-mean"><span>뜻</span>' + esc(w.m) + '</p>' +
+          '<p class="rc-ex"><span>예문</span>' + esc(w.e) + '</p>' +
+        '</div>' +
+        '<div class="rc-actions">' +
+          '<button class="btn-soft" data-act="toggle-reveal" data-id="' + id + '" aria-expanded="' + open + '">' + (open ? '접어 두기' : '뜻 · 예문 보기') + '</button>' +
+          '<button class="btn-mint" data-act="clear-wrong" data-id="' + id + '">' + icon('check') + ' 외웠어요</button>' +
+        '</div>' +
+      '</article>';
+    }
+    const body = ids.length
+      ? '<div class="note-list">' + list + '</div>'
+      : '<div class="empty">' +
+          '<svg class="ill" viewBox="0 0 140 120" aria-hidden="true">' +
+            '<ellipse cx="70" cy="104" rx="46" ry="7" fill="#E4F5F1"/>' +
+            '<path d="M22 34c16-5 32-3 48 6 16-9 32-11 48-6v54c-16-5-32-3-48 6-16-9-32-11-48-6z" fill="#FFFDF8" stroke="#1E3557" stroke-width="3" stroke-linejoin="round"/>' +
+            '<path d="M70 40v54" fill="none" stroke="#1E3557" stroke-width="3"/>' +
+            '<path d="M32 50c9-2 18-1 28 4M32 62c9-2 18-1 28 4M80 54c10-5 19-6 28-4M80 66c10-5 19-6 28-4" fill="none" stroke="#8FD9CB" stroke-width="3" stroke-linecap="round"/>' +
+            '<path d="M104 10l5.2 10.5 11.6 1.7-8.4 8.2 2 11.6-10.4-5.4-10.4 5.4 2-11.6-8.4-8.2 11.6-1.7z" fill="#F6C85F" stroke="#E8A317" stroke-width="1.5" stroke-linejoin="round"/>' +
+          '</svg>' +
+          '<h2>아직 틀린 낱말이 없어요</h2>' +
+          '<p>퀴즈에서 틀린 낱말이 생기면<br>여기에 모여서 다시 볼 수 있어요.</p>' +
+          '<button class="btn-primary" data-act="go-home">오늘 공부하러 가기</button>' +
+        '</div>';
+
+    const wqCount = ids.length ? buildWrongItems().length : 0;
+    return '<section class="note">' +
+      '<header class="note-head"><h1>틀린 낱말 다시 보기</h1><p>' + (ids.length ? ids.length + '개 낱말을 다시 봐요' : '오답 노트') + '</p></header>' +
+      (wqCount ? '<div class="note-cta"><button class="btn-primary wide" data-act="wrong-quiz">' + icon('play') + ' 틀린 문제만 다시 풀기 (' + wqCount + '문제)</button></div>' : '') +
+      body +
+    '</section>';
+  }
+
+  /* ---------------- 틀린 문제만 다시 풀기 ---------------- */
+  function parseQid(qid){
+    const m = /^d(\d+)_(\d+)$/.exec(qid);
+    return m ? [parseInt(m[1], 10), parseInt(m[2], 10) - 1] : [0, 0];
+  }
+
+  function buildWrongItems(){
+    const items = [];
+    const seen = new Set();
+    for(const qid of Array.from(wrongQ).sort(cmpId)){
+      const pr = parseQid(qid);
+      const day = DAYS[pr[0] - 1];
+      if(!day || !day.q[pr[1]]) continue;
+      seen.add(qid);
+      items.push(buildQuiz(day)[pr[1]]);
+    }
+    if(!items.length && wrong.size){
+      // 낱말만 저장된 경우에는 그 낱말이 겨냥된 문제를 모은다.
+      for(const wid of Array.from(wrong).sort(cmpId)){
+        const pr = parseId(wid);
+        const day = DAYS[pr[0] - 1];
+        if(!day) continue;
+        buildQuiz(day).forEach((it, qi) => {
+          const qid = qidOf(day.day, qi);
+          if(it.wordIdx === pr[1] - 1 && !seen.has(qid)){ seen.add(qid); items.push(it); }
+        });
+      }
+      items.sort((a, b) => a.d - b.d || a.qi - b.qi);
+    }
+    return items;
+  }
+
+  function openWrongQuiz(){
+    const items = buildWrongItems();
+    if(!items.length) return;
+    S.view = 'day';
+    S.mode = 'wrong';
+    S.wrongDeck = items.map(it => it.qid);
+    S.day = items[0].d;
+    S.tab = 'quiz';
+    S.card = 0;
+    S.cardAnim = '';
+    S.quizItems = items;
+    S.quiz = { idx:0, answers: items.map(() => null) };
+    S.result = false;
+    S.justStamped = false;
+    render({ top:true });
+  }
+
+  /* ---------------- 전체 초기화 확인 모달 ---------------- */
+  let modalOpen = false;
+  function openResetModal(){
+    modalOpen = true;
+    modalEl.hidden = false;
+    try{ modalEl.querySelector('[data-act="modal-ok"]').focus(); }catch(e){}
+  }
+  function closeResetModal(){
+    modalOpen = false;
+    modalEl.hidden = true;
+  }
+
+  /* ---------------- 그리기 ---------------- */
+  function renderChrome(){
+    const inDay = S.view === 'day';
+    tabbarEl.classList.toggle('hidden', inDay);
+    viewEl.classList.toggle('no-tabs', inDay);
+    tabHomeEl.classList.toggle('active', S.view === 'home');
+    tabNoteEl.classList.toggle('active', S.view === 'note');
+    badgeEl.hidden = wrong.size === 0;
+    badgeEl.textContent = String(wrong.size);
+  }
+
+  function render(opts){
+    opts = opts || {};
+    const y = window.scrollY;
+    if(S.view === 'home') viewEl.innerHTML = renderHome();
+    else if(S.view === 'note') viewEl.innerHTML = renderNote();
+    else viewEl.innerHTML = renderDay();
+    renderChrome();
+    if(opts.top) window.scrollTo(0, 0);
+    else if(opts.keep) window.scrollTo(0, y);
+  }
+
+  /* ---------------- 동작 ---------------- */
+  function openDay(d){
+    const day = DAYS[d - 1];
+    if(!day) return;
+    S.view = 'day';
+    S.mode = 'day';
+    S.day = d;
+    S.tab = 'cards';
+    S.card = 0;
+    S.cardAnim = '';
+    S.quiz = { idx:0, answers:[null, null, null] };
+    S.quizItems = buildQuiz(day);
+    S.result = false;
+    S.justStamped = false;
+    render({ top:true });
+  }
+
+  function moveCard(delta){
+    const n = S.card + delta;
+    if(n < 0 || n > 4) return;
+    S.card = n;
+    S.cardAnim = delta > 0 ? 'next' : 'prev';
+    render({ keep:true });
+    setTimeout(() => { S.cardAnim = ''; }, 240);
+  }
+
+  function toggleLearn(){
+    const day = DAYS[S.day - 1];
+    const id = idOf(day.day, S.card);
+    let advanced = false;
+    if(learned.has(id)){
+      learned.delete(id);
+    } else {
+      learned.add(id);
+      if(S.card < 4){ S.card += 1; S.cardAnim = 'next'; advanced = true; }
+    }
+    saveState();
+    render({ keep:true });
+    if(advanced) setTimeout(() => { S.cardAnim = ''; }, 240);
+  }
+
+  function switchTab(tab){
+    if(tab !== 'cards' && tab !== 'quiz') return;
+    if(tab === 'quiz' && S.quiz.idx >= 3) S.result = true;
+    S.tab = tab;
+    S.cardAnim = '';
+    render({ top:true });
+  }
+
+  function answer(i){
+    const qi = S.quiz.idx;
+    if(S.quiz.answers[qi]) return;
+    const it = S.quizItems[qi];
+    if(!it) return;
+    const ok = i === it.correct;
+    const dnum = it.d || S.day;
+    const id = idOf(dnum, it.wordIdx);
+    const qid = it.qid || qidOf(dnum, qi);
+    let cleared = false;
+    if(ok){
+      // 맞힌 문제가 오답 목록에 있으면 정리한다. (같은 낱말의 다른 틀린 문제가 남아 있으면 낱말은 둔다)
+      if(wrongQ.has(qid)){
+        wrongQ.delete(qid);
+        cleared = true;
+        const stillWrong = Array.from(wrongQ).some(x => {
+          const pr = parseQid(x);
+          const dd = DAYS[pr[0] - 1];
+          if(!dd) return false;
+          const qq = buildQuiz(dd)[pr[1]];
+          return qq && idOf(pr[0], qq.wordIdx) === id;
+        });
+        if(!stillWrong) wrong.delete(id);
+        saveState();
+      }
+    } else {
+      if(!wrong.has(id)) wrong.add(id);
+      wrongQ.add(qid);
+      saveState();
+    }
+    S.quiz.answers[qi] = { choice:i, ok, cleared };
+    render({ keep:true });
+    const fb = document.getElementById('fb');
+    if(fb){
+      try{ fb.scrollIntoView({ behavior:'smooth', block:'nearest' }); }catch(e){}
+    }
+  }
+
+  function completeDay(d){
+    if(!done.has(d)){
+      done.add(d);
+      saveState();
+    }
+  }
+
+  function nextQuestion(){
+    if(S.quiz.idx < S.quizItems.length - 1){
+      S.quiz.idx += 1;
+      render({ top:true });
+    } else {
+      S.result = true;
+      if(S.mode === 'wrong'){
+        S.justStamped = true;
+      } else {
+        S.justStamped = !done.has(S.day);
+        completeDay(S.day);
+      }
+      render({ top:true });
+    }
+  }
+
+  function toggleReveal(id){
+    if(S.noteRevealed.has(id)) S.noteRevealed.delete(id);
+    else S.noteRevealed.add(id);
+    render({ keep:true });
+  }
+
+  function clearWrong(id){
+    const pr = parseId(id);
+    const day = DAYS[pr[0] - 1];
+    wrong.delete(id);
+    if(day){
+      buildQuiz(day).forEach((it, qi) => {
+        if(it.wordIdx === pr[1] - 1) wrongQ.delete(qidOf(day.day, qi));
+      });
+    }
+    S.noteRevealed.delete(id);
+    saveState();
+    render({ keep:true });
+  }
+
+  /* ---------------- 이벤트 ---------------- */
+  document.addEventListener('click', function(e){
+    const el = e.target.closest('[data-act]');
+    if(!el || el.disabled) return;
+    const act = el.dataset.act;
+    switch(act){
+      case 'go-home':
+        S.view = 'home'; S.mode = 'day'; S.cardAnim = ''; render({ top:true }); break;
+      case 'go-note':
+        S.view = 'note'; S.mode = 'day'; S.cardAnim = ''; render({ top:true }); break;
+      case 'wrong-quiz':
+        openWrongQuiz(); break;
+      case 'reset-all':
+        openResetModal(); break;
+      case 'modal-cancel':
+        closeResetModal(); break;
+      case 'modal-ok':
+        closeResetModal(); resetAll(); break;
+      case 'open-day':
+        openDay(parseInt(el.dataset.day, 10)); break;
+      case 'day-tab':
+        switchTab(el.dataset.tab); break;
+      case 'card-prev':
+        moveCard(-1); break;
+      case 'card-next':
+        moveCard(1); break;
+      case 'toggle-learn':
+        toggleLearn(); break;
+      case 'answer':
+        answer(parseInt(el.dataset.i, 10)); break;
+      case 'quiz-next':
+        nextQuestion(); break;
+      case 'retry-quiz':
+        S.quiz = { idx:0, answers:[null, null, null] };
+        S.result = false; S.justStamped = false;
+        render({ top:true }); break;
+      case 'toggle-reveal':
+        toggleReveal(el.dataset.id); break;
+      case 'clear-wrong':
+        clearWrong(el.dataset.id); break;
+    }
+  });
+
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && modalOpen) closeResetModal();
+  });
+
+  // 좌우로 넘기는 손가락 쓸기 (낱말 카드)
+  let tx = 0, ty = 0, tracking = false;
+  viewEl.addEventListener('touchstart', function(e){
+    if(S.view !== 'day' || S.tab !== 'cards') return;
+    if(!e.target.closest('.stage')) return;
+    const t = e.touches[0];
+    tx = t.clientX; ty = t.clientY; tracking = true;
+  }, { passive:true });
+  viewEl.addEventListener('touchend', function(e){
+    if(!tracking) return;
+    tracking = false;
+    if(S.view !== 'day' || S.tab !== 'cards') return;
+    const t = e.changedTouches[0];
+    const dx = t.clientX - tx, dy = t.clientY - ty;
+    if(Math.abs(dx) > 44 && Math.abs(dx) > Math.abs(dy) * 1.5){
+      moveCard(dx < 0 ? 1 : -1);
+    }
+  }, { passive:true });
+
+  /* ---------------- 시작 ---------------- */
+  loadState();
+  S.view = 'home';
+  render({ top:true });
+})();
+</script>
+</body>
+</html>
