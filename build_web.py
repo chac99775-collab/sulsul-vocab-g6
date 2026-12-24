@@ -21,7 +21,7 @@ DAYS = book_data.DAYS
 # 홈 화면 하단 링크 (표준 2단 레이아웃). 주소를 바꿀 때는 이 값만 고치고 다시 빌드한다.
 BLOG_URL = "https://blog.naver.com/narcoticsh"          # 윗줄: 📖 PDF 학습 자료실
 VIDEO_URL = "https://www.youtube.com/@sulsul_hanja"    # 아랫줄: ▶ 영상 보기
-KMONG_URL = ""                                          # 아랫줄: 🛒 PDF 교재 구매 (크몽 승인 후 URL을 넣으면 자동 표시)
+KMONG_URL = "https://kmong.com/@술술풀리는한자"   # 아랫줄: 🛒 PDF 교재 구매 (크몽 승인 완료)
 LABEL_BLOG = "📖 PDF 학습 자료실"
 LABEL_VIDEO = "▶ 영상 보기"
 LABEL_KMONG = "🛒 PDF 교재 구매"

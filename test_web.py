@@ -142,9 +142,10 @@ def main():
         ok("hero ring 0/60", "0/60" in page.inner_text(".hero-ring").replace("\n", ""))
         ok("180 stat", "180" in page.inner_text(".hero-stats"))
         ok("reset button on home", page.locator(".btn-reset").count() == 1)
-        # ---- 1b. 홈 하단 2단 링크 표준 레이아웃 (KMONG_URL = '' 배포본) ----
+        # ---- 1b. 홈 하단 2단 링크 표준 레이아웃 (KMONG_URL 활성 · 크몽 승인) ----
         BLOG = "https://blog.naver.com/narcoticsh"
         VIDEO = "https://www.youtube.com/@sulsul_hanja"
+        KMONG = "https://kmong.com/@술술풀리는한자"
         blog = page.locator("a#blog-link")
         vid = page.locator("a#video-link")
         km = page.locator("a#kmong-link")
@@ -160,28 +161,42 @@ def main():
             ok("video link href", vid.get_attribute("href") == VIDEO, vid.get_attribute("href"))
             ok("video link new tab noreferrer", vid.get_attribute("target") == "_blank" and vid.get_attribute("rel") == "noopener noreferrer",
                (vid.get_attribute("target"), vid.get_attribute("rel")))
-            ok("kmong hidden when KMONG_URL empty", km.evaluate("el => el.hidden") is True and not km.is_visible(),
-               km.evaluate("el => el.hidden"))
-            ok("kmong has no href when empty", (km.get_attribute("href") or "") == "", km.get_attribute("href"))
+            ok("kmong link visible (KMONG_URL active)", km.evaluate("el => el.hidden") is False
+               and km.evaluate("el => getComputedStyle(el).display") != "none" and km.is_visible(),
+               (km.evaluate("el => el.hidden"), km.is_visible()))
+            ok("kmong link label", km.inner_text().strip() == "🛒 PDF 교재 구매", km.inner_text())
+            ok("kmong link href", km.get_attribute("href") == KMONG, km.get_attribute("href"))
+            ok("kmong link new tab noreferrer", km.get_attribute("target") == "_blank" and km.get_attribute("rel") == "noopener noreferrer",
+               (km.get_attribute("target"), km.get_attribute("rel")))
             order = page.evaluate("""() => {
-              const g = id => document.querySelector('#' + id).getBoundingClientRect();
-              const b = g('blog-link'), v = g('video-link'), k = g('kmong-link');
-              const r = document.querySelector('.btn-reset').getBoundingClientRect();
-              const p = document.querySelector('.parts').getBoundingClientRect();
-              const f = document.querySelector('.home-foot').getBoundingClientRect();
+              const q = s => document.querySelector(s);
+              const r = el => el.getBoundingClientRect();
+              const blog = q('#blog-link'), vb = q('#video-link'), kb = q('#kmong-link');
+              const b = r(blog), v = r(vb), k = r(kb);
+              const res = r(q('.btn-reset')), p = r(q('.parts')), f = r(q('.home-foot'));
+              const lines = el => { const rg = document.createRange(); rg.selectNodeContents(el);
+                const rects = [...rg.getClientRects()].filter(x => x.width > 0 && x.height > 0);
+                const tops = []; rects.forEach(x => { if (!tops.some(t => Math.abs(t - x.top) < 2)) tops.push(x.top); }); return tops.length; };
               return {
                 blog_above_video: b.bottom <= v.top + 1,
-                same_width: Math.abs(b.width - v.width) < 1.5,
-                video_solo_full_width: v.width > window.innerWidth * 0.75,
-                kmong_hidden_zero_width: k.width === 0,
-                before_reset: v.bottom < r.top, after_parts: b.top > p.bottom, above_foot: v.bottom < f.top
+                blog_full: Math.abs(b.width - (k.right - v.left)) < 1.5,
+                video_kmong_side_by_side: Math.abs(v.top - k.top) < 1.5 && v.right <= k.left + 0.6
+                    && Math.abs(v.width - k.width) < 1.5,
+                video_one_line: lines(vb) == 1 && vb.scrollWidth <= vb.clientWidth + 1 && v.height <= 58,
+                kmong_one_line: lines(kb) == 1 && kb.scrollWidth <= kb.clientWidth + 1 && k.height <= 58,
+                kmong_visible: k.width > 0 && k.height > 0,
+                before_reset: Math.max(v.bottom, k.bottom) < res.top,
+                after_parts: b.top > p.bottom,
+                above_foot: Math.max(v.bottom, k.bottom) < f.top
               };
             }""")
             ok("2-row footer layout (390)", all(order.values()), order)
             html_src = page.content()
             ok("footer constants at script top", ("const BLOG_URL = '" + BLOG + "';") in html_src
-               and ("const VIDEO_URL = '" + VIDEO + "';") in html_src and "const KMONG_URL = '';" in html_src
+               and ("const VIDEO_URL = '" + VIDEO + "';") in html_src
+               and ("const KMONG_URL = '" + KMONG + "';") in html_src
                and "const BOOK_URL" not in html_src)
+
         ok("no wrong cta when empty", page.locator('[data-act="wrong-quiz"]').count() == 0)
         page.screenshot(path=os.path.join(SHOTS, "01_home_390.png"), full_page=True)
 
@@ -508,30 +523,22 @@ def main():
         page.screenshot(path=os.path.join(SHOTS, "17_day03_ox_fb_390.png"), full_page=True)
         overflow(page, "day3 ox fb 390", results)
 
-        # ---- 11. KMONG_URL을 채운 변형(크몽 승인 후): 배포 HTML의 상수 한 줄만 바꾼 응답으로 아랫줄 2버튼 자동 표시 확인 ----
-        KMONG_TEST = "https://kmong.com/gig/999999"
+        # ---- 11. 크몽 승인 활성 상태: 390·320px에서 아랫줄 2버튼 나란히 표시·문구·href·줄넘침 0 ----
         for w in (390, 320):
             ctx2 = browser.new_context(viewport={"width": w, "height": 844}, device_scale_factor=2,
                                        locale="ko-KR", timezone_id="Asia/Seoul")
             page2 = ctx2.new_page()
             page2.on("console", lambda m: console_errors.append("kmong:" + m.text) if m.type == "error" else None)
             page2.on("pageerror", lambda e: page_errors.append("kmong:" + str(e)))
-
-            def _kmong_route(route):
-                if route.request.resource_type != "document":
-                    return route.continue_()
-                resp = route.fetch()
-                body = resp.text()
-                assert body.count("const KMONG_URL = '';") == 1, body.count("const KMONG_URL = '';")
-                route.fulfill(response=resp, body=body.replace("const KMONG_URL = '';", "const KMONG_URL = '" + KMONG_TEST + "';"))
-
-            page2.route("**/*", _kmong_route)
             page2.goto(url, wait_until="networkidle")
             add_fonts(page2)
             page2.wait_for_timeout(200)
             kd = page2.evaluate("""() => {
               const q = s => document.querySelector(s);
               const r = el => el.getBoundingClientRect();
+              const lines = el => { const rg = document.createRange(); rg.selectNodeContents(el);
+                const rects = [...rg.getClientRects()].filter(x => x.width > 0 && x.height > 0);
+                const tops = []; rects.forEach(x => { if (!tops.some(t => Math.abs(t - x.top) < 2)) tops.push(x.top); }); return tops.length; };
               const blog = q('#blog-link'), v = q('#video-link'), k = q('#kmong-link');
               return {
                 blog_href: blog.getAttribute('href'),
@@ -543,28 +550,31 @@ def main():
                 vb: {l: r(v).left, r: r(v).right, t: r(v).top, w: r(v).width, h: r(v).height},
                 kb: {l: r(k).left, r: r(k).right, t: r(k).top, w: r(k).width, h: r(k).height},
                 bb: {l: r(blog).left, r: r(blog).right, t: r(blog).top, w: r(blog).width},
+                v_lines: lines(v), k_lines: lines(k),
                 v_clip: v.scrollWidth > v.clientWidth + 1, k_clip: k.scrollWidth > k.clientWidth + 1,
                 vw: window.innerWidth
               };
             }""")
-            ok(f"kmong filled {w}: 2 buttons side by side",
+            ok(f"kmong active {w}: 2 buttons side by side",
                kd["k_hidden"] is False and kd["k_disp"] != "none" and abs(kd["vb"]["t"] - kd["kb"]["t"]) < 1.5
                and kd["vb"]["r"] <= kd["kb"]["l"] + 0.6 and abs(kd["vb"]["w"] - kd["kb"]["w"]) < 1.5, kd)
-            ok(f"kmong filled {w}: labels & hrefs",
+            ok(f"kmong active {w}: labels & hrefs",
                kd["video_text"] == "▶ 영상 보기" and kd["video_href"] == VIDEO
-               and kd["k_text"] == "🛒 PDF 교재 구매" and kd["k_href"] == KMONG_TEST
+               and kd["k_text"] == "🛒 PDF 교재 구매" and kd["k_href"] == KMONG
                and kd["blog_href"] == BLOG
                and kd["k_target"] == "_blank" and kd["k_rel"] == "noopener noreferrer"
                and kd["v_target"] == "_blank" and kd["v_rel"] == "noopener noreferrer", kd)
-            ok(f"kmong filled {w}: no clipping",
+            ok(f"kmong active {w}: no clipping",
                not kd["v_clip"] and not kd["k_clip"]
+               and kd["v_lines"] == 1 and kd["k_lines"] == 1
+               and kd["vb"]["h"] <= 58 and kd["kb"]["h"] <= 58
                and kd["kb"]["r"] <= kd["vw"] + 0.6 and kd["vb"]["l"] >= -0.6, kd)
-            ok(f"kmong filled {w}: top banner full row width",
+            ok(f"kmong active {w}: top banner full row width",
                abs(kd["bb"]["w"] - (kd["kb"]["r"] - kd["vb"]["l"])) < 1.5 and kd["bb"]["t"] < kd["vb"]["t"], kd["bb"])
-            overflow(page2, f"kmong-filled home {w}", results)
+            overflow(page2, f"kmong-active home {w}", results)
             page2.locator('#video-link').scroll_into_view_if_needed()
             page2.wait_for_timeout(100)
-            page2.locator('#home-links').screenshot(path=os.path.join(SHOTS, f"21_home_kmong_filled_links_{w}.png"))
+            page2.locator('#home-links').screenshot(path=os.path.join(SHOTS, f"21_home_kmong_links_{w}.png"))
             ctx2.close()
 
         browser.close()
